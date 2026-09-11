@@ -1,0 +1,122 @@
+# Cloudflare Pages Security & Cache Headers
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  X-XSS-Protection: 1; mode=block
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), autoplay=*
+  Content-Signal: search=yes, ai-input=yes, ai-train=no, use=reference
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com https://*.youtube.com https://*.ytimg.com; script-src-elem 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com https://*.youtube.com https://*.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.ytimg.com https://*.google.com https://api.qrserver.com https://yaadon-ka-karwaan.online; media-src 'self' data: blob: https://*.googlevideo.com https://*.youtube.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://*.youtube.com; connect-src 'self' https://www.youtube.com https://*.youtube.com https://*.googlevideo.com; base-uri 'self'; form-action 'self';
+
+# HTML and Navigation (Zero stale client code + Cloudflare Edge Caching with Early Hints)
+/index.html
+  Cache-Control: public, max-age=0, s-maxage=3600, must-revalidate, stale-while-revalidate=86400
+  Link: </appicon-256.webp>; rel=preload; as=image; fetchpriority=high, <https://fonts.googleapis.com>; rel=preconnect, <https://fonts.gstatic.com>; rel=preconnect; crossorigin
+
+/
+  Cache-Control: public, max-age=0, s-maxage=3600, must-revalidate, stale-while-revalidate=86400
+  Link: </appicon-256.webp>; rel=preload; as=image; fetchpriority=high, <https://fonts.googleapis.com>; rel=preconnect, <https://fonts.gstatic.com>; rel=preconnect; crossorigin
+
+# Immutable Long-Term Cache for Fingerprinted Production Assets ONLY
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Static Public Assets & Images (Non-fingerprinted: 1-day cache with revalidation, NOT immutable)
+/*.png
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/*.avif
+  Access-Control-Allow-Origin: *
+  Content-Type: image/avif
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/*.webp
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/*.svg
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/*.ico
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/public/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# API Endpoints - Never Cache Dynamic or Email Endpoints
+/api/*
+  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
+
+# Service Worker - Always Validate Fresh
+/sw.js
+  Content-Type: application/javascript; charset=utf-8
+  Service-Worker-Allowed: /
+  Cache-Control: no-cache, no-store, must-revalidate
+
+# Web App Manifest
+/manifest.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+  Cache-Control: public, max-age=86400, stale-while-revalidate=86400
+
+# SEO Metadata
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=86400, stale-while-revalidate=86400
+  Content-Signal: search=yes, ai-input=yes, ai-train=no, use=reference
+
+/llms.txt
+  Access-Control-Allow-Origin: *
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=86400, stale-while-revalidate=86400
+  Content-Signal: search=yes, ai-input=yes, ai-train=no, use=reference
+
+/sitemap.xml
+  Access-Control-Allow-Origin: *
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: public, max-age=86400, stale-while-revalidate=86400
+  Content-Signal: search=yes, ai-input=yes, ai-train=no, use=reference
+
+/sitemap.xsl
+  Access-Control-Allow-Origin: *
+  Content-Type: text/xsl; charset=utf-8
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/public/sitemap.xml
+  Access-Control-Allow-Origin: *
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: public, max-age=86400, stale-while-revalidate=86400
+
+/public/sitemap.xsl
+  Access-Control-Allow-Origin: *
+  Content-Type: text/xsl; charset=utf-8
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# AI Plugin & Machine Endpoints
+/.well-known/*
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=86400, stale-while-revalidate=86400
+  X-Content-Type-Options: nosniff
+  Content-Signal: search=yes, ai-input=yes, ai-train=no, use=reference
+
+/.well-known/ai-plugin.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=86400, stale-while-revalidate=86400
+  X-Content-Type-Options: nosniff
+  Content-Signal: search=yes, ai-input=yes, ai-train=no, use=reference
+
+/openapi.yaml
+  Access-Control-Allow-Origin: *
+  Content-Type: text/yaml; charset=utf-8
+  Cache-Control: public, max-age=86400, stale-while-revalidate=86400
+  X-Content-Type-Options: nosniff
+  Content-Signal: search=yes, ai-input=yes, ai-train=no, use=reference
+
+

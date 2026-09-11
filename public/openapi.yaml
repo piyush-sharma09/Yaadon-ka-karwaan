@@ -1,0 +1,48 @@
+openapi: 3.0.3
+info:
+  title: Yaadon Ka Karwaan API
+  description: Public discovery and playback metadata service for Yaadon Ka Karwaan retro Bollywood radio streaming 570+ evergreen Hindi film classics across six golden eras (1950s–2000s).
+  version: 7.0.0
+servers:
+  - url: https://yaadon-ka-karwaan.online
+paths:
+  /api/health:
+    get:
+      summary: Health check endpoint
+      description: Returns server operational status and ISO timestamp.
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  time:
+                    type: string
+                    example: "2026-09-10T15:24:30.000Z"
+  /.well-known/ai-plugin.json:
+    get:
+      summary: AI Plugin Manifest
+      description: Returns the OpenAI / LLM plugin manifest metadata for Yaadon Ka Karwaan.
+      responses:
+        '200':
+          description: Plugin manifest in JSON format
+          content:
+            application/json:
+              schema:
+                type: object
+  /llms.txt:
+    get:
+      summary: LLM Discovery & Catalog Reference Guide
+      description: Complete markdown guide for AI assistants containing catalog details, golden eras, and playback guidance.
+      responses:
+        '200':
+          description: Markdown text format
+          content:
+            text/plain:
+              schema:
+                type: string

@@ -1,0 +1,58 @@
+{
+  "name": "Yaadon Ka Karwaan (यादों का कारवाँ)",
+  "short_name": "Yaadon Ka Karwaan",
+  "description": "यादें जो, दिल के करीब हैं... — A nostalgic Indian music experience inspired by memories, old Hindi songs, streets and evening light. Stream 570+ evergreen Bollywood songs across 6 golden eras from 1950s to 2000s.",
+  "start_url": "/",
+  "id": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "window-controls-overlay"],
+  "orientation": "any",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "lang": "hi",
+  "dir": "ltr",
+  "categories": ["music", "entertainment", "audio", "lifestyle"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Play Retro Radio",
+      "short_name": "Play",
+      "description": "Start listening to nostalgic Indian songs",
+      "url": "/?action=play",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

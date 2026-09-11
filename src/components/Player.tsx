@@ -431,7 +431,7 @@ export const Player: React.FC<PlayerProps> = React.memo(({
           return (
             <button
               onClick={handlePlayFavoritesTile}
-              aria-label="Play Favorites Collection"
+              aria-label={favoriteTracks.length > 0 ? `Favs: Play ${favoriteTracks.length} Favorites` : 'Favs: Play Favorites Collection'}
               title={favoriteTracks.length > 0 ? `Play all ${favoriteTracks.length} Favorite Songs in Queue` : 'Open Favorites Queue'}
               className={`flex-1 min-w-[54px] sm:min-w-[68px] py-1.5 px-1.5 sm:px-2.5 rounded-xl text-center transition-all duration-200 cursor-pointer flex items-center justify-center active:scale-95 relative overflow-hidden backdrop-blur-md ${
                 isFavsSelected

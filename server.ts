@@ -39,7 +39,7 @@ app.use(compression({
 // Security Headers Middleware
 app.use((_req: Request, res: Response, next: NextFunction) => {
   const scriptSrc = isProduction
-    ? "script-src 'self' https://static.cloudflareinsights.com https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com https://*.youtube.com https://*.ytimg.com;"
+    ? "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com https://*.youtube.com https://*.ytimg.com;"
     : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com https://*.youtube.com https://*.ytimg.com;";
 
   const scriptSrcElem = isProduction
@@ -62,7 +62,7 @@ app.use((_req: Request, res: Response, next: NextFunction) => {
   }
 
   const connectSrc = isProduction
-    ? "connect-src 'self' https://www.youtube.com https://*.youtube.com https://*.googlevideo.com;"
+    ? "connect-src 'self' https://www.youtube.com https://*.youtube.com https://*.googlevideo.com https://fonts.googleapis.com https://fonts.gstatic.com https://*.gstatic.com https://cloudflareinsights.com https://*.cloudflareinsights.com https://static.cloudflareinsights.com https://api.qrserver.com https://yaadon-ka-karwaan.online;"
     : "connect-src 'self' https: wss: ws:;";
 
   res.setHeader(
@@ -71,10 +71,12 @@ app.use((_req: Request, res: Response, next: NextFunction) => {
     `${scriptSrc} ` +
     `${scriptSrcElem} ` +
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
-    "font-src 'self' https://fonts.gstatic.com data:; " +
-    "img-src 'self' data: blob: https://*.ytimg.com https://*.google.com https://api.qrserver.com https://yaadon-ka-karwaan.online; " +
+    "style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
+    "font-src 'self' https://fonts.gstatic.com https://*.gstatic.com data:; " +
+    "img-src 'self' data: blob: https://*.ytimg.com https://*.google.com https://*.googleusercontent.com https://api.qrserver.com https://yaadon-ka-karwaan.online; " +
     "media-src 'self' data: blob: https://*.googlevideo.com https://*.youtube.com; " +
     "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://*.youtube.com; " +
+    "worker-src 'self' blob:; " +
     `${frameAncestors} ` +
     `${connectSrc} ` +
     "base-uri 'self'; " +
@@ -82,7 +84,7 @@ app.use((_req: Request, res: Response, next: NextFunction) => {
   );
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
-  res.setHeader('X-XSS-Protection', '1; mode=block');
+  res.setHeader('X-XSS-Protection', '0');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), autoplay=*');

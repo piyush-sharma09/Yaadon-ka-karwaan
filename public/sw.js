@@ -1,5 +1,5 @@
 // Service Worker for Yaadon Ka Karwaan PWA
-const CACHE_NAME = 'ykk-static-v7.5';
+const CACHE_NAME = 'ykk-static-v8.0';
 
 // Core shell assets pre-cached on install (strictly static UI shell, icons, manifest)
 const STATIC_ASSETS = [
@@ -81,6 +81,7 @@ function shouldBypass(url, request) {
  */
 function isStaticAsset(url, request) {
   const pathname = url.pathname.toLowerCase();
+  const hostname = url.hostname.toLowerCase();
 
   // 1. Bundled / Fingerprinted scripts & stylesheets: /assets/*.js, /assets/*.css
   if (pathname.startsWith('/assets/') && (pathname.endsWith('.js') || pathname.endsWith('.css'))) {
@@ -95,11 +96,13 @@ function isStaticAsset(url, request) {
     return true;
   }
 
-  // 3. Fonts: .woff2, .ttf (and Google Fonts CDN woff2)
+  // 3. Fonts: .woff2, .ttf, .eot, .otf (and Google Fonts CDN woff2 & CSS)
   if (
     request.destination === 'font' ||
-    /\.(woff2?|ttf)$/i.test(pathname) ||
-    url.hostname === 'fonts.gstatic.com'
+    /\.(woff2?|ttf|eot|otf)$/i.test(pathname) ||
+    hostname === 'fonts.gstatic.com' ||
+    hostname.endsWith('.gstatic.com') ||
+    hostname === 'fonts.googleapis.com'
   ) {
     return true;
   }
@@ -199,24 +202,20 @@ self.addEventListener('fetch', (event) => {
         return fetch(request)
           .then((networkResponse) => {
             if (!networkResponse) {
-              return typeof Response.error === 'function'
-                ? Response.error()
-                : new Response(null, { status: 500, statusText: 'Invalid Response' });
+              return new Response(null, { status: 404, statusText: 'Not Found' });
             }
 
             if (
-              networkResponse.status !== 200 ||
-              (networkResponse.type !== 'basic' && networkResponse.type !== 'cors')
+              networkResponse.status === 200 &&
+              (networkResponse.type === 'basic' || networkResponse.type === 'cors')
             ) {
-              return networkResponse;
-            }
-
-            const responseToCache = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(request, responseToCache).catch(() => {
-                // Ignore cache quota or storage write errors
+              const responseToCache = networkResponse.clone();
+              caches.open(CACHE_NAME).then((cache) => {
+                cache.put(request, responseToCache).catch(() => {
+                  // Ignore cache quota or storage write errors
+                });
               });
-            });
+            }
 
             return networkResponse;
           })
@@ -231,16 +230,12 @@ self.addEventListener('fetch', (event) => {
               // Ignore cache match errors during fallback
             }
 
-            // Return a valid network error Response according to Service Worker semantics.
-            // This prevents "Failed to convert value to 'Response'" while allowing
-            // normal browser failure handling (such as font fallback) without throwing.
-            if (typeof Response.error === 'function') {
-              return Response.error();
-            }
-
+            // Return a safe HTTP error response instead of Response.error().
+            // Response.error() reports a synthesized network failure that logs "blocked fetch request" in DevTools.
+            // A clean 504 allows natural browser font fallback and prevents console errors.
             return new Response(null, {
-              status: 408,
-              statusText: 'Network Error',
+              status: 504,
+              statusText: 'Gateway Timeout',
             });
           });
       })

@@ -64,12 +64,12 @@ app.use(compression({
 // Security Headers Middleware
 app.use((_req: Request, res: Response, next: NextFunction) => {
   const scriptSrc = isProduction
-    ? "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com https://*.youtube.com https://*.ytimg.com;"
-    : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com https://*.youtube.com https://*.ytimg.com;";
+    ? "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.googletagmanager.com https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com https://*.youtube.com https://*.ytimg.com;"
+    : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com https://www.googletagmanager.com https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com https://*.youtube.com https://*.ytimg.com;";
 
   const scriptSrcElem = isProduction
-    ? "script-src-elem 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com https://*.youtube.com https://*.ytimg.com;"
-    : "script-src-elem 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com https://*.youtube.com https://*.ytimg.com;";
+    ? "script-src-elem 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.googletagmanager.com https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com https://*.youtube.com https://*.ytimg.com;"
+    : "script-src-elem 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com https://www.googletagmanager.com https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com https://*.youtube.com https://*.ytimg.com;";
 
   const defaultSrc = isProduction
     ? "default-src 'self';"
@@ -87,7 +87,7 @@ app.use((_req: Request, res: Response, next: NextFunction) => {
   }
 
   const connectSrc = isProduction
-    ? "connect-src 'self' https://www.youtube.com https://*.youtube.com https://*.googlevideo.com https://fonts.googleapis.com https://fonts.gstatic.com https://*.gstatic.com https://cloudflareinsights.com https://*.cloudflareinsights.com https://static.cloudflareinsights.com https://api.qrserver.com https://yaadon-ka-karwaan.online;"
+    ? "connect-src 'self' https://www.youtube.com https://*.youtube.com https://*.googlevideo.com https://fonts.googleapis.com https://fonts.gstatic.com https://*.gstatic.com https://cloudflareinsights.com https://*.cloudflareinsights.com https://static.cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://api.qrserver.com https://yaadon-ka-karwaan.online;"
     : "connect-src 'self' https: wss: ws:;";
 
   res.setHeader(

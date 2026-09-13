@@ -87,7 +87,7 @@ app.use((_req: Request, res: Response, next: NextFunction) => {
   }
 
   const connectSrc = isProduction
-    ? "connect-src 'self' https://www.youtube.com https://*.youtube.com https://*.googlevideo.com https://fonts.googleapis.com https://fonts.gstatic.com https://*.gstatic.com https://cloudflareinsights.com https://*.cloudflareinsights.com https://static.cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://api.qrserver.com https://yaadon-ka-karwaan.online;"
+    ? "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.youtube.com https://*.youtube.com https://*.googlevideo.com https://fonts.googleapis.com https://fonts.gstatic.com https://*.gstatic.com https://cloudflareinsights.com https://*.cloudflareinsights.com https://static.cloudflareinsights.com https://api.qrserver.com https://yaadon-ka-karwaan.online;"
     : "connect-src 'self' https: wss: ws:;";
 
   res.setHeader(
@@ -98,7 +98,7 @@ app.use((_req: Request, res: Response, next: NextFunction) => {
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
     "style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
     "font-src 'self' https://fonts.gstatic.com https://*.gstatic.com data:; " +
-    "img-src 'self' data: blob: https://*.ytimg.com https://*.google.com https://*.googleusercontent.com https://api.qrserver.com https://yaadon-ka-karwaan.online; " +
+    "img-src 'self' data: blob: https://*.ytimg.com https://*.google.com https://*.googleusercontent.com https://api.qrserver.com https://yaadon-ka-karwaan.online https://www.google-analytics.com; " +
     "media-src 'self' data: blob: https://*.googlevideo.com https://*.youtube.com; " +
     "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://*.youtube.com; " +
     "worker-src 'self' blob:; " +

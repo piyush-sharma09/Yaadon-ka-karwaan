@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-09-14T14:51:33.034Z",
+  "desktop": {
+    "mtime": 1789394652285.795,
+    "size": 2106782
+  },
+  "mobile": {
+    "mtime": 1789394285852.2834,
+    "size": 2121184
+  },
+  "files": {
+    "hero-desktop.avif": 156119,
+    "hero-desktop.webp": 213786,
+    "hero-desktop.jpg": 320017,
+    "hero-mobile.avif": 111010,
+    "hero-mobile.webp": 148384,
+    "hero-mobile.jpg": 194793,
+    "poster.png": 415040,
+    "poster.webp": 122740
+  }
+}

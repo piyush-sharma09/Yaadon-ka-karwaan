@@ -2,6 +2,7 @@ import React, { useEffect, useState, useCallback, Suspense, lazy } from 'react';
 import { BackgroundLayer } from './components/BackgroundLayer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { NotFoundView } from './components/NotFoundView';
 import { Player } from './components/Player';
 import { NetworkSnackbar } from './components/NetworkSnackbar';
 import { SplashLoader } from './components/SplashLoader';
@@ -119,6 +120,11 @@ export function App() {
   const [isThemeOpen, setIsThemeOpen] = useState<boolean>(false);
   const [isSplashDone, setIsSplashDone] = useState<boolean>(false);
   const [isFullScreenMode, setIsFullScreenMode] = useState<boolean>(false);
+  const [isNotFound, setIsNotFound] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    const path = window.location.pathname;
+    return path !== '/' && path !== '/index.html';
+  });
 
   useEffect(() => {
     // Global user gesture unlock listener for mobile autoplay policies (iOS Safari / in-app browsers)
@@ -200,13 +206,38 @@ export function App() {
       }
     });
 
+    // Listen for browser Back / Forward popstate events to toggle 404 vs home
+    const handlePopState = () => {
+      const path = window.location.pathname;
+      setIsNotFound(path !== '/' && path !== '/index.html');
+    };
+    window.addEventListener('popstate', handlePopState);
+
     return () => {
       window.removeEventListener('touchstart', handleFirstUserTouch);
       window.removeEventListener('click', handleFirstUserTouch);
       window.removeEventListener('pointerdown', handleFirstUserTouch);
       window.removeEventListener('beforeunload', handleUnloadCleanup);
+      window.removeEventListener('popstate', handlePopState);
       unsubscribe();
     };
+  }, []);
+
+  const handleGoHome = useCallback(() => {
+    if (typeof window !== 'undefined') {
+      window.history.pushState({}, '', '/');
+    }
+    setIsNotFound(false);
+  }, []);
+
+  const handlePlayRandomEra = useCallback(() => {
+    const allEras: import('./types').Era[] = ['1950s', '1960s', '1970s', '1980s', '1990s', '2000s'];
+    const randomEra = allEras[Math.floor(Math.random() * allEras.length)];
+    if (typeof window !== 'undefined') {
+      window.history.pushState({}, '', `/?era=${randomEra}`);
+    }
+    musicBrain.selectEra(randomEra);
+    setIsNotFound(false);
   }, []);
 
   const handleOpenQueue = useCallback((tab?: import('./types').Era | 'favorites') => {
@@ -319,9 +350,16 @@ export function App() {
           onToggleFullScreen={handleToggleFullScreen}
         />
 
-        {/* 6. MAIN HERO SECTION WITH THE LOGO & RETRO TITLE */}
+        {/* 6. MAIN CONTENT: HERO OR 404 NOT FOUND VIEW */}
         <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-3 sm:px-4 pt-14 sm:pt-16 pb-24 sm:pb-32 min-h-[calc(100vh-120px)] min-h-[calc(100dvh-120px)]">
-          <Hero />
+          {isNotFound ? (
+            <NotFoundView
+              onGoHome={handleGoHome}
+              onPlayRandomEra={handlePlayRandomEra}
+            />
+          ) : (
+            <Hero />
+          )}
         </main>
 
         {/* 7. REFINED FLOATING PLAYER (With Full Screen Immersion & Realtime Unhide Button) */}

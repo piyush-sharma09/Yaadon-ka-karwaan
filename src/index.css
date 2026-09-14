@@ -216,6 +216,104 @@ button, a, input, select, textarea {
   z-index: 3;
 }
 
+/* ===================================================
+   404 Radio Tuner & Frequency Dial Styles
+   =================================================== */
+
+/* Subtle vinyl grooving effect for the '0' in 404 */
+.tuner-vinyl-disc {
+  background: radial-gradient(
+    circle at center,
+    #09090b 0%,
+    #09090b 14%,
+    rgba(245, 158, 11, 0.9) 15%,
+    rgba(245, 158, 11, 0.9) 18%,
+    #18181b 19%,
+    #27272a 24%,
+    #18181b 28%,
+    #27272a 34%,
+    #18181b 40%,
+    #27272a 46%,
+    #18181b 52%,
+    #27272a 58%,
+    #18181b 64%,
+    #27272a 70%,
+    #18181b 76%,
+    #27272a 82%,
+    #18181b 88%,
+    #27272a 94%,
+    rgba(245, 158, 11, 0.4) 98%,
+    transparent 100%
+  );
+  box-shadow: 
+    0 0 16px rgba(245, 158, 11, 0.25),
+    inset 0 0 8px rgba(0, 0, 0, 0.8);
+}
+
+/* Tuner needle initial sweep animation */
+@keyframes tuner-needle-sweep {
+  0% {
+    left: 8%;
+    opacity: 0.6;
+  }
+  25% {
+    left: 78%;
+    opacity: 0.8;
+  }
+  50% {
+    left: 28%;
+    opacity: 0.9;
+  }
+  75% {
+    left: 64%;
+    opacity: 1;
+  }
+  100% {
+    left: 50%;
+    opacity: 1;
+  }
+}
+
+.animate-tuner-needle {
+  animation: tuner-needle-sweep 2.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  will-change: left, opacity;
+}
+
+/* Subtle amber pulsing glow for the lost signal */
+@keyframes signal-glow {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(245, 158, 11, 0.65), 0 0 8px rgba(251, 191, 36, 0.5);
+  }
+}
+
+.animate-signal-glow {
+  animation: signal-glow 3s ease-in-out infinite;
+}
+
+/* Subtle rotary knob turn on load */
+@keyframes knob-turn {
+  0% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(110deg);
+  }
+  70% {
+    transform: rotate(45deg);
+  }
+  100% {
+    transform: rotate(72deg);
+  }
+}
+
+.animate-knob-turn {
+  animation: knob-turn 2.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  will-change: transform;
+}
+
 /* Accessibility: Focus-Visible Ring for Keyboard Navigation */
 :focus-visible {
   outline: 2px solid rgba(245, 158, 11, 0.8);

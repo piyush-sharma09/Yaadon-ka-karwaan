@@ -1,5 +1,42 @@
 # Release Notes — Yaadon Ka Karwaan
 
+## Version 9.1.0 — Production Refinements, SaaS Network Experience & Performance Release (v9.1.0)
+
+### Highlights & Major Upgrades
+
+1. **Progressive Desktop Email Handling & Fallback**:
+   - Maintained official visual identity `support@ykk.online` across all client UI strings while keeping `mailto:support.yaadonkakarvaan@gmail.com` as the active destination.
+   - Introduced a user-friendly "Open Gmail" web compose fallback (`https://mail.google.com/mail/?view=cm&fs=1&to=support.yaadonkakarvaan@gmail.com...`) for desktop PC users without a configured default desktop email client.
+   - Preserves subject and body parameters without ever visually exposing the private Gmail address in the client interface.
+   - Never interferes with mobile mail app behavior.
+
+2. **SaaS-Quality Network Experience (Offline & Slow Connection States)**:
+   - **Dedicated Offline Screen**: Beautiful retro radio "No Internet Connection" interface featuring CRT scanline aesthetics, amber antenna signal indicator, and "Try Again" and "Back Home" action controls.
+   - **Non-Destructive Restoration**: When connectivity is restored, the offline screen unmounts and resumes the user's active screen and playback state without triggering a full page reload.
+   - **Subtle Slow Connection Notice**: Non-blocking notification alerts users when their network degrades (`"Slow connection — Trying to reconnect / load smoothly…"`), disappearing automatically once connection improves without obstructing player deck or controls.
+   - **Conservative Zero-Request Monitoring**: Uses native browser `online`/`offline` events and the Network Information API (`navigator.connection`) without wasteful polling loops.
+
+3. **Minimal Premium FM Tuning Loader & Zero-Delay Startup**:
+   - Replaced heavy 15KB splash animation (with 120px app icon, 3.5s zoom animation, and artificial 3.1s progress bar delay) with an ultra-lightweight (<1KB CSS) FM radio tuning indicator (`FM 98.4 MHz • Tuning Radio...`).
+   - Eliminated artificial startup delays in `SplashLoader.tsx` so the radio application is interactive and visible immediately upon hydration.
+   - Removed `/appicon-256.webp` preload link from `index.html`.
+   - Full support for `@media (prefers-reduced-motion: reduce)`.
+
+4. **SEO & Semantic Entity Optimization**:
+   - Removed obsolete `<meta name="keywords">` tag.
+   - Expanded homepage title to naturally cover primary and secondary brand names: `Yaadon Ka Karwaan | Vintage Hindi Songs & Retro Radio — यादों का कारवाँ (YKK Music)`.
+   - Updated meta description and JSON-LD structured data to index brand variations (`Yaadon Ka Karwaan`, `यादों का कारवाँ`, `YKK Music`, `Yaadonkakarwaan`, `Yaadon Ka Karwaan YKK`) without keyword stuffing.
+   - Updated manifest `short_name` to `"YKK Music"`.
+
+5. **Entity & Brand Consistency**:
+   - Established single source of truth in `brandConfig.ts` and `emailConfig.ts`.
+   - Synchronized across UI components, `llms.txt`, and `.well-known/ai-plugin.json`.
+
+6. **Expanded Automated Preview Verification Suite**:
+   - Added automated tests in `scripts/verify-preview.mjs` verifying canonical routes, offline UI, slow network UI, Gmail web fallback, minimal loader constraints, PWA manifest validity, and absence of stale query-based canonical URLs.
+
+---
+
 ## Version 9.0.0 — Final Production Polish & Master Architecture Release (v9.0.0)
 
 ### Highlights & Major Upgrades

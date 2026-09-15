@@ -10,7 +10,8 @@ import {
   Sliders,
   VolumeX,
   Repeat,
-  ShieldCheck
+  ShieldCheck,
+  ExternalLink
 } from 'lucide-react';
 import { Logo } from '../components/Logo';
 import { InstagramLogo } from '../components/BrandIcons';
@@ -18,7 +19,8 @@ import {
   DISPLAY_SUPPORT_EMAIL, 
   MAILTO_SUPPORT_EMAIL, 
   INSTAGRAM_HANDLE, 
-  INSTAGRAM_URL 
+  INSTAGRAM_URL,
+  getGmailComposeUrl
 } from '../config/emailConfig';
 import { triggerShare } from '../utils/shareUtils';
 import { goBack } from '../router';
@@ -353,6 +355,20 @@ export const AboutScreen: React.FC<AboutScreenProps> = React.memo(({ onBack, onO
             >
               <Mail className="w-4 h-4 text-zinc-950" />
               <span>Contact ({DISPLAY_SUPPORT_EMAIL})</span>
+            </a>
+
+            {/* Desktop Web Gmail Fallback */}
+            <a
+              href={getGmailComposeUrl('Feedback for Yaadon Ka Karwaan')}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open contact email in Gmail web compose"
+              title="Open in Gmail (Web compose fallback for desktop)"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-zinc-800/80 hover:bg-zinc-700/80 border border-white/10 hover:border-amber-400/30 text-zinc-200 text-xs sm:text-sm font-serif transition-colors shadow-md cursor-pointer active:scale-95"
+            >
+              <Mail className="w-4 h-4 text-red-400" />
+              <span>Open Gmail</span>
+              <ExternalLink className="w-3.5 h-3.5 text-white/40" />
             </a>
 
             {/* Instagram Link */}

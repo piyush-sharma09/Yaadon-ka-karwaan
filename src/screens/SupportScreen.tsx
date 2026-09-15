@@ -8,7 +8,8 @@ import {
   IndianRupee, 
   Sparkles, 
   Smartphone,
-  Mail
+  Mail,
+  ExternalLink
 } from 'lucide-react';
 import { Logo } from '../components/Logo';
 import { InstagramLogo } from '../components/BrandIcons';
@@ -16,7 +17,8 @@ import {
   DISPLAY_SUPPORT_EMAIL, 
   MAILTO_SUPPORT_EMAIL, 
   INSTAGRAM_HANDLE, 
-  INSTAGRAM_URL 
+  INSTAGRAM_URL,
+  getGmailComposeUrl
 } from '../config/emailConfig';
 import { goBack } from '../router';
 
@@ -397,10 +399,23 @@ export const SupportScreen: React.FC<SupportScreenProps> = React.memo(({ onBack 
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 pt-1">
             <a
               href={MAILTO_SUPPORT_EMAIL}
+              aria-label={`Send email to ${DISPLAY_SUPPORT_EMAIL}`}
               className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-amber-300 text-xs font-mono transition-colors"
             >
               <Mail className="w-3.5 h-3.5" />
               <span>{DISPLAY_SUPPORT_EMAIL}</span>
+            </a>
+            <a
+              href={getGmailComposeUrl('Support Inquiry — Yaadon Ka Karwaan')}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open support inquiry in Gmail web compose"
+              title="Open in Gmail (Web compose fallback for desktop)"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-800/80 hover:bg-zinc-700/80 border border-white/10 hover:border-amber-400/30 text-zinc-200 text-xs font-sans transition-colors cursor-pointer"
+            >
+              <Mail className="w-3.5 h-3.5 text-red-400" />
+              <span>Open Gmail</span>
+              <ExternalLink className="w-3 h-3 text-white/40" />
             </a>
             <a
               href={INSTAGRAM_URL}

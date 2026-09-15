@@ -14,7 +14,13 @@ import {
   YouTubeMusicLogo, 
   SpotifyLogo 
 } from './BrandIcons';
-import { DISPLAY_SUPPORT_EMAIL, MAILTO_SUPPORT_EMAIL } from '../config/emailConfig';
+import { 
+  DISPLAY_SUPPORT_EMAIL, 
+  MAILTO_SUPPORT_EMAIL, 
+  INSTAGRAM_HANDLE, 
+  INSTAGRAM_URL,
+  getGmailComposeUrl 
+} from '../config/emailConfig';
 
 interface AboutModalProps {
   isOpen: boolean;
@@ -192,33 +198,50 @@ export const AboutModal: React.FC<AboutModalProps> = React.memo(({ isOpen, onClo
               Curated and coded with love for vintage music connoisseurs across the globe.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-              {/* Email */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+              {/* Email (mailto) */}
               <a
                 href={MAILTO_SUPPORT_EMAIL}
                 title={`Email: ${DISPLAY_SUPPORT_EMAIL}`}
                 aria-label={`Send email to ${DISPLAY_SUPPORT_EMAIL}`}
                 className="flex items-center justify-between p-3 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-white transition-all text-xs font-semibold group"
               >
-                <div className="flex items-center gap-2.5 truncate">
+                <div className="flex items-center gap-2 truncate">
                   <Mail className="w-4 h-4 text-red-400 shrink-0" />
                   <span className="truncate">{DISPLAY_SUPPORT_EMAIL}</span>
                 </div>
-                <ExternalLink className="w-3.5 h-3.5 text-white/50 group-hover:text-white" />
+                <ExternalLink className="w-3.5 h-3.5 text-white/50 group-hover:text-white shrink-0" />
+              </a>
+
+              {/* Desktop Gmail Web Fallback */}
+              <a
+                href={getGmailComposeUrl('Feedback for Yaadon Ka Karwaan')}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Open in Gmail (Web compose fallback for desktop)"
+                aria-label="Open support in Gmail web compose"
+                className="flex items-center justify-between p-3 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-white transition-all text-xs font-semibold group"
+              >
+                <div className="flex items-center gap-2 truncate">
+                  <Mail className="w-4 h-4 text-amber-400 shrink-0" />
+                  <span className="truncate">Open Gmail</span>
+                </div>
+                <ExternalLink className="w-3.5 h-3.5 text-white/50 group-hover:text-white shrink-0" />
               </a>
 
               {/* Instagram */}
               <a
-                href="https://www.instagram.com/_piyush0609"
+                href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`Visit Instagram profile ${INSTAGRAM_HANDLE}`}
                 className="flex items-center justify-between p-3 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-white transition-all text-xs font-semibold group"
               >
-                <div className="flex items-center gap-2.5 truncate">
+                <div className="flex items-center gap-2 truncate">
                   <InstagramLogo className="w-4.5 h-4.5 shrink-0" />
-                  <span className="truncate">@_piyush0609</span>
+                  <span className="truncate">{INSTAGRAM_HANDLE}</span>
                 </div>
-                <ExternalLink className="w-3.5 h-3.5 text-white/50 group-hover:text-white" />
+                <ExternalLink className="w-3.5 h-3.5 text-white/50 group-hover:text-white shrink-0" />
               </a>
             </div>
           </div>

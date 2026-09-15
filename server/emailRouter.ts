@@ -18,7 +18,7 @@ export const DESTINATION_SUPPORT_EMAIL = MAILTO_SUPPORT_EMAIL.replace(/^mailto:/
 /**
  * Resolves the destination email address for an inbound message targeting support@ykk.online.
  */
-export function resolveInboundDestination(_inboundEmail = PUBLIC_SUPPORT_EMAIL): string {
+export function resolveInboundDestination(_inboundEmail: string = PUBLIC_SUPPORT_EMAIL): string {
   return DESTINATION_SUPPORT_EMAIL;
 }
 

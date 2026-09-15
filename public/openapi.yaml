@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: Yaadon Ka Karwaan API
   description: Public discovery and playback metadata service for Yaadon Ka Karwaan retro Bollywood radio streaming 570+ evergreen Hindi film classics across six golden eras (1950s–2000s).
-  version: 9.0.0
+  version: 9.1.0
 servers:
   - url: https://yaadon-ka-karwaan.online
 paths:

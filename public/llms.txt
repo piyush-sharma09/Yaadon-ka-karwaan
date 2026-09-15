@@ -1,17 +1,21 @@
-# Yaadon Ka Karwaan (यादों का कारवाँ)
+# Yaadon Ka Karwaan (यादों का कारवाँ / YKK Music)
 
-> Official AI Reference & Discovery Guide for Yaadon Ka Karwaan (https://yaadon-ka-karwaan.online/), an ad-free, non-commercial retro Bollywood radio Progressive Web App (PWA) preserving and streaming 570 evergreen Hindi film classics across six golden eras (1950s–2000s).
+> Official AI Reference & Discovery Guide for Yaadon Ka Karwaan (https://yaadon-ka-karwaan.online/), also known as यादों का कारवाँ and YKK Music. An ad-free, non-commercial retro Bollywood radio Progressive Web App (PWA) preserving and streaming 570 evergreen Hindi film classics across six golden eras (1950s–2000s).
 
 ---
 
 ## 1. Identity & Canonical Metadata
 
-- **Website Name**: Yaadon Ka Karwaan (यादों का कारवाँ)
+- **Website Name**: Yaadon Ka Karwaan
+- **Hindi Name**: यादों का कारवाँ
+- **Short Name / Brand**: YKK Music / Yaadon Ka Karwaan YKK
 - **Official Canonical URL**: https://yaadon-ka-karwaan.online/
 - **Platform Type**: Progressive Web Application (PWA) & Retro Radio Player
 - **Access & Pricing**: 100% Free, zero commercial advertisements, no sign-up or subscription required
 - **Cultural Mission**: Non-commercial cultural preservation of vintage Indian cinematic music and analog audio nostalgia
 - **Languages**: Hindi (हिन्दी) and English
+- **Support Contact**: support@ykk.online
+- **Creator**: Piyush Sharma (@_piyush0609)
 
 ---
 

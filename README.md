@@ -1,4 +1,4 @@
-# यादों का कारवां (Yaadon Ka Karwaan) — v9.0.0
+# यादों का कारवां (Yaadon Ka Karwaan / YKK Music) — v9.1.0
 
 > **यादें, जो दिल के करीब हैं** — A nostalgic Indian music experience inspired by vintage memories, timeless Hindi melodies, old streets, and warm evening light.
 
@@ -6,12 +6,17 @@
 
 ## 📻 Overview & Philosophy
 
-**यादों का कारवां** is a dedicated, ambient listening experience that curates golden eras of Indian cinema and classical nostalgia across 6 iconic decades: **1950s, 1960s, 1970s, 1980s, 1990s, and 2000s**.
+**यादों का कारवां (YKK Music)** is a dedicated, ambient listening experience that curates golden eras of Indian cinema and classical nostalgia across 6 iconic decades: **1950s, 1960s, 1970s, 1980s, 1990s, and 2000s**.
 
 The application is engineered as an authentic retro radio experience with dedicated, screen-level destinations:
 - **Interactive Retro Radio Engine**: Authentic vintage dial tuner, amber glow, frequency display, cassette deck animations, and vinyl playback powered by the YouTube IFrame API.
 - **570+ Master Hindi Song Catalog**: Complete timeless collection across 6 decades with verified metadata (singers, composers, lyricists, films, and release years).
 - **Pure Dedicated Screen Architecture**: Real full-screen routing with browser history pushState, back/forward restoration, and zero disruptive popups.
+- **SaaS-Quality Network States**:
+  - **Offline Screen**: Dedicated retro radio "No Internet Connection" screen with "Try Again" and "Back Home" CTAs that smoothly auto-restores without page reload when connection returns.
+  - **Slow Connection Banner**: Non-blocking subtle notification that alerts users without covering player controls or interrupting playback.
+- **Minimal FM Tuning Loader**: Zero artificial startup delays; ultra-lightweight (<1KB CSS) FM frequency sweep indicator that disappears the instant the UI is ready.
+- **Progressive Desktop Email Handling**: Visible UI presents `support@ykk.online`, supporting both primary `mailto:` and an accessible "Open Gmail" web compose fallback for desktop users.
 - **Native-First Sharing**: Immediate system-native share dialog with a retro bottom-sheet fallback (WhatsApp, Telegram, X, Instagram).
 - **Real 404 FM Signal Lost Screen**: Authentic CRT scanlines, vintage static noise, Shinchan companion GIF, and instant tuner recovery controls.
 - **Storytelling About Screen**: Immersive journey detailing why the project exists, decade timelines, craft highlights, and creator credits.

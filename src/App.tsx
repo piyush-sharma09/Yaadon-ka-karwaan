@@ -5,9 +5,11 @@ import { Hero } from './components/Hero';
 import { NotFoundView } from './components/NotFoundView';
 import { Player } from './components/Player';
 import { NetworkSnackbar } from './components/NetworkSnackbar';
+import { OfflineScreen } from './components/OfflineScreen';
 import { SplashLoader } from './components/SplashLoader';
 import { InstagramBanner } from './components/InstagramBanner';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { useNetworkQuality } from './hooks/useNetworkQuality';
 import { musicBrain } from './services/MusicBrain';
 import { youtubeProvider } from './services/youtubeProvider';
 import { sessionContinuityManager } from './services/sessionContinuityManager';
@@ -124,10 +126,15 @@ interface RadioAppProps {
  * Encapsulates persistent playback engine, YouTubeHost, and smooth screen transitions.
  */
 const RadioApp: React.FC<RadioAppProps> = React.memo(({ route }) => {
+  const { isOffline, isSlowConnection, retryConnection } = useNetworkQuality();
   const [networkNotice, setNetworkNotice] = useState<string | null>(() => musicBrain.getState().networkNotice);
   const [isShareOpen, setIsShareOpen] = useState<boolean>(false);
   const [isSplashDone, setIsSplashDone] = useState<boolean>(false);
   const [isFullScreenMode, setIsFullScreenMode] = useState<boolean>(false);
+
+  const activeNetworkNotice = isSlowConnection
+    ? 'Slow connection — Trying to reconnect / load smoothly…'
+    : networkNotice;
 
   // Initialize playback unlock and deep link handling
   useEffect(() => {
@@ -271,9 +278,12 @@ const RadioApp: React.FC<RadioAppProps> = React.memo(({ route }) => {
       {/* 1. VISUAL INDIAN STREET ATMOSPHERE BACKGROUND LAYER (MULTI-THEME) */}
       <BackgroundLayer />
 
+      {/* OFFLINE SCREEN (Non-destructive, auto-restores when reconnected) */}
+      {isOffline && <OfflineScreen onRetry={retryConnection} />}
+
       {/* 2. TOP NETWORK / BUFFERING ALERT TOAST */}
       <NetworkSnackbar
-        message={networkNotice}
+        message={activeNetworkNotice}
         onDismiss={handleDismissNotice}
       />
 

@@ -14,7 +14,7 @@ export type RouteType =
   | { type: 'menu-legal'; tab: 'privacy' | 'dmca' | 'terms' }
   | { type: '404' };
 
-export const HOMEPAGE_TITLE = 'Yaadon Ka Karwaan — Evergreen Retro Hindi Radio';
+export const HOMEPAGE_TITLE = 'Yaadon Ka Karwaan | Vintage Hindi Songs & Retro Radio — यादों का कारवाँ (YKK Music)';
 
 export function parseRoute(pathname: string): RouteType {
   // Normalize pathname: remove trailing slash unless root, convert to lowercase
@@ -119,7 +119,7 @@ export function getCanonicalUrl(route: RouteType): string {
 export function getRouteDescription(route: RouteType): string {
   switch (route.type) {
     case 'home':
-      return 'यादें जो, दिल के करीब हैं... — 570 timeless Hindi songs across 6 golden eras (1950s–2000s). Stream nostalgic Bollywood cinema classics on an interactive retro radio player.';
+      return 'यादें जो, दिल के करीब हैं... — 570 timeless Hindi songs across 6 golden eras (1950s–2000s). Stream nostalgic Bollywood cinema classics on Yaadon Ka Karwaan (यादों का कारवाँ / YKK Music) retro radio player.';
     case 'era-landing': {
       const descriptions: Record<Era, string> = {
         '1950s': '1950s The Golden Dawn — 94 acoustic Hindi classics from Lata Mangeshkar, Mohammed Rafi, Talat Mahmood, and Naushad on Yaadon Ka Karwaan.',

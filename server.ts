@@ -5,6 +5,7 @@ import path from 'path';
 import fs from 'fs';
 import { createServer as createViteServer } from 'vite';
 import { emailRouter } from './server/emailRouter';
+import { parseRoute, getRouteTitle, getRouteDescription } from './src/router';
 
 const app = express();
 const PORT = 3000;
@@ -379,6 +380,14 @@ app.use((_err: any, _req: Request, res: Response, _next: NextFunction) => {
   res.status(500).json({ error: 'Internal server error' });
 });
 
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
 async function startServer() {
   if (!isProduction) {
     const vite = await createViteServer({
@@ -412,9 +421,26 @@ async function startServer() {
         if (isKnown) {
           res.setHeader('X-Robots-Tag', 'index, follow');
           const canonicalUrl = resolveCanonicalUrl(req.originalUrl);
+          const parsedRoute = parseRoute(normalizedPath);
+          const routeTitle = getRouteTitle(parsedRoute);
+          const routeDesc = getRouteDescription(parsedRoute);
+
           // Remove duplicate or conflicting canonical tags and inject single resolved HTTPS canonical
           html = html.replace(/<link rel="canonical"[^>]*\/?>/gi, '');
           html = html.replace('</head>', `  <link rel="canonical" id="canonical-url" href="${canonicalUrl}" />\n  </head>`);
+
+          // Update title and description if not homepage to preserve exact homepage SEO
+          if (parsedRoute.type !== 'home') {
+            html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(routeTitle)}</title>`);
+            html = html.replace(/<meta\s+name="description"\s+content="[^"]*"/i, `<meta name="description" content="${escapeHtml(routeDesc)}"`);
+            html = html.replace(/<meta\s+property="og:title"\s+content="[^"]*"/i, `<meta property="og:title" content="${escapeHtml(routeTitle)}"`);
+            html = html.replace(/<meta\s+property="og:description"\s+content="[^"]*"/i, `<meta property="og:description" content="${escapeHtml(routeDesc)}"`);
+            html = html.replace(/<meta\s+property="og:url"\s+content="[^"]*"/i, `<meta property="og:url" content="${canonicalUrl}"`);
+            html = html.replace(/<meta\s+name="twitter:title"\s+content="[^"]*"/i, `<meta name="twitter:title" content="${escapeHtml(routeTitle)}"`);
+            html = html.replace(/<meta\s+name="twitter:description"\s+content="[^"]*"/i, `<meta name="twitter:description" content="${escapeHtml(routeDesc)}"`);
+            html = html.replace(/<meta\s+name="twitter:url"\s+content="[^"]*"/i, `<meta name="twitter:url" content="${canonicalUrl}"`);
+          }
+
           res.setHeader('Content-Type', 'text/html; charset=utf-8');
           res.status(200).send(html);
         } else {

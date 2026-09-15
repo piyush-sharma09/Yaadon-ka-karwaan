@@ -1,4 +1,5 @@
 import { Era } from './types';
+import { ERA_SEO_CONFIG } from './config/eraSeoConfig';
 
 export const VALID_ERAS: readonly Era[] = ['1950s', '1960s', '1970s', '1980s', '1990s', '2000s'] as const;
 
@@ -70,9 +71,9 @@ export function getRouteTitle(route: RouteType): string {
     case 'home':
       return HOMEPAGE_TITLE;
     case 'era-landing':
-      return `Yaadon Ka Karwaan | ${route.era} Era`;
+      return ERA_SEO_CONFIG[route.era]?.landing.title || `Yaadon Ka Karwaan | ${route.era} Era`;
     case 'era-queue':
-      return `Yaadon Ka Karwaan | ${route.era} Queue`;
+      return ERA_SEO_CONFIG[route.era]?.queue.title || `Yaadon Ka Karwaan | ${route.era} Queue`;
     case 'menu':
       return 'Yaadon Ka Karwaan | Menu';
     case 'menu-favorites':
@@ -120,19 +121,10 @@ export function getRouteDescription(route: RouteType): string {
   switch (route.type) {
     case 'home':
       return 'यादें जो, दिल के करीब हैं... — 570 timeless Hindi songs across 6 golden eras (1950s–2000s). Stream nostalgic Bollywood cinema classics on Yaadon Ka Karwaan (यादों का कारवाँ / YKK Music) retro radio player.';
-    case 'era-landing': {
-      const descriptions: Record<Era, string> = {
-        '1950s': '1950s The Golden Dawn — 94 acoustic Hindi classics from Lata Mangeshkar, Mohammed Rafi, Talat Mahmood, and Naushad on Yaadon Ka Karwaan.',
-        '1960s': '1960s Romantic Symphony — 92 timeless Hindi classics featuring Mukesh, Asha Bhosle, S.D. Burman, and Madan Mohan on Yaadon Ka Karwaan.',
-        '1970s': '1970s Evergreen Classics — 95 iconic Hindi film tracks featuring Kishore Kumar, R.D. Burman, and Laxmikant-Pyarelal on Yaadon Ka Karwaan.',
-        '1980s': '1980s Ghazals & Soul — 96 soulful Hindi tracks by Jagjit Singh, Khayyam, Suresh Wadkar, and Shiv-Hari on Yaadon Ka Karwaan.',
-        '1990s': '1990s Cassette Romance — 97 nostalgic 90s melodies by Kumar Sanu, Alka Yagnik, Udit Narayan, and Nadeem-Shravan on Yaadon Ka Karwaan.',
-        '2000s': '2000s Millennial Classics — 96 golden Bollywood tracks by Sonu Nigam, KK, Shaan, Shreya Ghoshal, and A.R. Rahman on Yaadon Ka Karwaan.',
-      };
-      return descriptions[route.era];
-    }
+    case 'era-landing':
+      return ERA_SEO_CONFIG[route.era]?.landing.description || `Experience the ${route.era} golden era of retro Bollywood radio on Yaadon Ka Karwaan.`;
     case 'era-queue':
-      return `Browse, search, and queue 570 timeless Hindi classics from the ${route.era} on Yaadon Ka Karwaan retro radio.`;
+      return ERA_SEO_CONFIG[route.era]?.queue.description || `Browse, search, and queue timeless Hindi classics from the ${route.era} on Yaadon Ka Karwaan retro radio.`;
     case 'menu':
       return 'Navigation and destinations for Yaadon Ka Karwaan — themes, favorites, timeline, support, and radio settings.';
     case 'menu-favorites':
@@ -208,6 +200,79 @@ export function updateRouteSeo(route: RouteType): void {
 
   const twitterImage = document.querySelector('meta[name="twitter:image"]');
   if (twitterImage) twitterImage.setAttribute('content', 'https://yaadon-ka-karwaan.online/og/yaadon-ka-karwaan-og.png');
+
+  // Route-Specific Structured Data (Breadcrumbs & Entity Schema)
+  if (route.type === 'era-landing') {
+    const eraData = ERA_SEO_CONFIG[route.era];
+    if (eraData) {
+      injectJsonLd('route-breadcrumb-schema', {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${canonicalUrl}#breadcrumb`,
+            'itemListElement': eraData.landing.breadcrumb.map((b, i) => ({
+              '@type': 'ListItem',
+              'position': i + 1,
+              'name': b.name,
+              'item': b.item,
+            })),
+          },
+          {
+            '@type': 'RadioStation',
+            '@id': `${canonicalUrl}#station`,
+            'name': eraData.landing.h1,
+            'url': canonicalUrl,
+            'description': eraData.landing.description,
+            'genre': ['Retro Bollywood', `${route.era} Hindi Songs`, 'Vintage Indian Cinema'],
+            'inLanguage': ['hi', 'en'],
+          },
+        ],
+      });
+    }
+  } else if (route.type === 'era-queue') {
+    const eraData = ERA_SEO_CONFIG[route.era];
+    if (eraData) {
+      injectJsonLd('route-breadcrumb-schema', {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${canonicalUrl}#breadcrumb`,
+            'itemListElement': eraData.queue.breadcrumb.map((b, i) => ({
+              '@type': 'ListItem',
+              'position': i + 1,
+              'name': b.name,
+              'item': b.item,
+            })),
+          },
+          {
+            '@type': 'CollectionPage',
+            '@id': `${canonicalUrl}#collection`,
+            'name': eraData.queue.h1,
+            'url': canonicalUrl,
+            'description': eraData.queue.description,
+            'genre': ['Retro Bollywood', `${route.era} Hindi Songs`, 'Vintage Classics'],
+            'inLanguage': ['hi', 'en'],
+          },
+        ],
+      });
+    }
+  } else {
+    const existing = document.getElementById('route-breadcrumb-schema');
+    if (existing) existing.remove();
+  }
+}
+
+function injectJsonLd(id: string, data: object): void {
+  let scriptEl = document.getElementById(id) as HTMLScriptElement | null;
+  if (!scriptEl) {
+    scriptEl = document.createElement('script');
+    scriptEl.id = id;
+    scriptEl.type = 'application/ld+json';
+    document.head.appendChild(scriptEl);
+  }
+  scriptEl.textContent = JSON.stringify(data);
 }
 
 /**

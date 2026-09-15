@@ -302,7 +302,7 @@ const RadioApp: React.FC<RadioAppProps> = React.memo(({ route }) => {
 
           {/* MAIN HERO SECTION (Radio home & era landing experience) */}
           <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-3 sm:px-4 pt-14 sm:pt-16 pb-24 sm:pb-32 min-h-[calc(100vh-120px)] min-h-[calc(100dvh-120px)]">
-            <Hero />
+            <Hero era={route.type === 'era-landing' ? route.era : null} />
           </main>
 
           {/* FLOATING PLAYER DECK */}

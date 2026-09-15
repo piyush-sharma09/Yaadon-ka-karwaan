@@ -21,6 +21,7 @@ import { musicBrain } from '../services/MusicBrain';
 import { favoritesManager } from '../services/favoritesManager';
 import { ERA_CATALOGS, ensureEraCatalogLoaded } from '../data/playlistData';
 import { navigate, goBack } from '../router';
+import { ERA_SEO_CONFIG } from '../config/eraSeoConfig';
 
 interface QueueScreenProps {
   activeTab: Era | 'favorites';
@@ -196,7 +197,11 @@ export const QueueScreen: React.FC<QueueScreenProps> = React.memo(({ activeTab, 
 
           <div>
             <h1 className="text-sm sm:text-base font-bold font-serif text-amber-100 flex items-center gap-2">
-              <span>{activeTab === 'favorites' ? '💛 My Favorites & Collection' : `📻 ${activeTab} Golden Era Queue`}</span>
+              <span>
+                {activeTab === 'favorites' 
+                  ? '💛 My Favorites & Collection' 
+                  : ERA_SEO_CONFIG[activeTab]?.queue.h1 || `📻 ${activeTab} Golden Era Queue`}
+              </span>
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/30 text-amber-300 font-mono font-semibold">
                 {currentCatalog.length} {currentCatalog.length === 1 ? 'Track' : 'Tracks'}
               </span>
@@ -290,6 +295,26 @@ export const QueueScreen: React.FC<QueueScreenProps> = React.memo(({ activeTab, 
           </button>
         )}
       </div>
+
+      {/* 3.5. ERA INTRODUCTORY CONTEXT & INTERNAL LINK TO RADIO LANDING */}
+      {activeTab !== 'favorites' && ERA_SEO_CONFIG[activeTab] && (
+        <div className="px-3.5 sm:px-6 py-2 bg-amber-500/5 border-b border-amber-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs text-stone-300 shrink-0">
+          <p className="text-[11px] sm:text-xs text-stone-300 font-sans leading-relaxed">
+            {ERA_SEO_CONFIG[activeTab].queue.intro}
+          </p>
+          <a
+            href={`/${activeTab}era`}
+            onClick={(e) => {
+              e.preventDefault();
+              navigate(`/${activeTab}era`);
+            }}
+            className="inline-flex items-center gap-1 text-amber-300 hover:text-amber-200 font-serif font-medium text-xs whitespace-nowrap underline underline-offset-2 shrink-0 transition-colors"
+          >
+            <Radio className="w-3.5 h-3.5" />
+            <span>Tune to {activeTab} Radio Station</span>
+          </a>
+        </div>
+      )}
 
       {/* 4. TRACKLIST SCROLL CONTAINER */}
       <main className="flex-1 overflow-y-auto custom-scrollbar px-2 sm:px-6 py-3 space-y-1.5">

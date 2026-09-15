@@ -14,7 +14,7 @@ export type RouteType =
   | { type: 'menu-legal'; tab: 'privacy' | 'dmca' | 'terms' }
   | { type: '404' };
 
-export const HOMEPAGE_TITLE = 'Yaadon Ka Karwaan (यादों का कारवाँ) — Evergreen Retro Hindi Radio (1950s–2000s)';
+export const HOMEPAGE_TITLE = 'Yaadon Ka Karwaan — Evergreen Retro Hindi Radio';
 
 export function parseRoute(pathname: string): RouteType {
   // Normalize pathname: remove trailing slash unless root, convert to lowercase
@@ -88,6 +88,126 @@ export function getRouteTitle(route: RouteType): string {
     case '404':
       return '404 FM • Signal Lost | Yaadon Ka Karwaan';
   }
+}
+
+export function getCanonicalUrl(route: RouteType): string {
+  const base = 'https://yaadon-ka-karwaan.online';
+  switch (route.type) {
+    case 'home':
+      return `${base}/`;
+    case 'era-landing':
+      return `${base}/${route.era}era`;
+    case 'era-queue':
+      return `${base}/${route.era}`;
+    case 'menu':
+      return `${base}/menu`;
+    case 'menu-favorites':
+      return `${base}/menu-favorites`;
+    case 'menu-theme':
+      return `${base}/menu-theme`;
+    case 'menu-support':
+      return `${base}/menu-support`;
+    case 'menu-about':
+      return `${base}/menu-about`;
+    case 'menu-legal':
+      return `${base}/menu-legal`;
+    case '404':
+      return `${base}/404`;
+  }
+}
+
+export function getRouteDescription(route: RouteType): string {
+  switch (route.type) {
+    case 'home':
+      return 'यादें जो, दिल के करीब हैं... — 570 timeless Hindi songs across 6 golden eras (1950s–2000s). Stream nostalgic Bollywood cinema classics on an interactive retro radio player.';
+    case 'era-landing': {
+      const descriptions: Record<Era, string> = {
+        '1950s': '1950s The Golden Dawn — 94 acoustic Hindi classics from Lata Mangeshkar, Mohammed Rafi, Talat Mahmood, and Naushad on Yaadon Ka Karwaan.',
+        '1960s': '1960s Romantic Symphony — 92 timeless Hindi classics featuring Mukesh, Asha Bhosle, S.D. Burman, and Madan Mohan on Yaadon Ka Karwaan.',
+        '1970s': '1970s Evergreen Classics — 95 iconic Hindi film tracks featuring Kishore Kumar, R.D. Burman, and Laxmikant-Pyarelal on Yaadon Ka Karwaan.',
+        '1980s': '1980s Ghazals & Soul — 96 soulful Hindi tracks by Jagjit Singh, Khayyam, Suresh Wadkar, and Shiv-Hari on Yaadon Ka Karwaan.',
+        '1990s': '1990s Cassette Romance — 97 nostalgic 90s melodies by Kumar Sanu, Alka Yagnik, Udit Narayan, and Nadeem-Shravan on Yaadon Ka Karwaan.',
+        '2000s': '2000s Millennial Classics — 96 golden Bollywood tracks by Sonu Nigam, KK, Shaan, Shreya Ghoshal, and A.R. Rahman on Yaadon Ka Karwaan.',
+      };
+      return descriptions[route.era];
+    }
+    case 'era-queue':
+      return `Browse, search, and queue 570 timeless Hindi classics from the ${route.era} on Yaadon Ka Karwaan retro radio.`;
+    case 'menu':
+      return 'Navigation and destinations for Yaadon Ka Karwaan — themes, favorites, timeline, support, and radio settings.';
+    case 'menu-favorites':
+      return 'Your curated collection of favorite Bollywood classics saved on Yaadon Ka Karwaan retro radio.';
+    case 'menu-theme':
+      return 'Handcrafted nostalgic visual themes and atmospheres for Yaadon Ka Karwaan retro radio player.';
+    case 'menu-support':
+      return 'Support Yaadon Ka Karwaan — Keep India\'s nostalgic retro Bollywood radio 100% ad-free and independent.';
+    case 'menu-about':
+      return 'The story, timeline, and cultural mission behind Yaadon Ka Karwaan — India\'s nostalgic retro radio for timeless Hindi music.';
+    case 'menu-legal':
+      return 'Privacy Policy, Terms of Use, and DMCA copyright compliance information for Yaadon Ka Karwaan.';
+    case '404':
+      return 'Signal lost. The requested radio frequency could not be tuned on Yaadon Ka Karwaan.';
+  }
+}
+
+/**
+ * Dynamically updates document.title, <link rel="canonical">, meta description,
+ * OpenGraph, and Twitter tags on route changes.
+ */
+export function updateRouteSeo(route: RouteType): void {
+  if (typeof document === 'undefined') return;
+
+  const title = getRouteTitle(route);
+  const description = getRouteDescription(route);
+  const canonicalUrl = getCanonicalUrl(route);
+
+  // Document title
+  document.title = title;
+
+  // Canonical link tag
+  let canonicalEl = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+  if (!canonicalEl) {
+    canonicalEl = document.createElement('link');
+    canonicalEl.rel = 'canonical';
+    document.head.appendChild(canonicalEl);
+  }
+  canonicalEl.href = canonicalUrl;
+
+  // Meta description
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute('content', description);
+
+  // OpenGraph Tags
+  const ogTitle = document.querySelector('meta[property="og:title"]');
+  if (ogTitle) ogTitle.setAttribute('content', title);
+
+  const ogDesc = document.querySelector('meta[property="og:description"]');
+  if (ogDesc) ogDesc.setAttribute('content', description);
+
+  const ogUrl = document.querySelector('meta[property="og:url"]');
+  if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
+
+  const ogType = document.querySelector('meta[property="og:type"]');
+  if (ogType) ogType.setAttribute('content', 'website');
+
+  const ogImage = document.querySelector('meta[property="og:image"]');
+  if (ogImage) ogImage.setAttribute('content', 'https://yaadon-ka-karwaan.online/weblogo.png');
+
+  // Twitter Card Tags
+  const twitterCard = document.querySelector('meta[name="twitter:card"]');
+  if (twitterCard) twitterCard.setAttribute('content', 'summary_large_image');
+
+  const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+  if (twitterTitle) twitterTitle.setAttribute('content', title);
+
+  const twitterDesc = document.querySelector('meta[name="twitter:description"]');
+  if (twitterDesc) twitterDesc.setAttribute('content', description);
+
+  const twitterUrl = document.querySelector('meta[name="twitter:url"]');
+  if (twitterUrl) twitterUrl.setAttribute('content', canonicalUrl);
+
+  const twitterImage = document.querySelector('meta[name="twitter:image"]');
+  if (twitterImage) twitterImage.setAttribute('content', 'https://yaadon-ka-karwaan.online/weblogo.png');
 }
 
 /**

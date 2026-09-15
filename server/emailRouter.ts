@@ -6,14 +6,14 @@ import { DISPLAY_SUPPORT_EMAIL, MAILTO_SUPPORT_EMAIL } from '../src/config/email
  * 
  * Strict routing rules:
  * - Public facing address: support@ykk.online (DISPLAY_SUPPORT_EMAIL)
- * - Real destination address: MAILTO_SUPPORT_EMAIL (support@yaadon-ka-karwaan.online)
+ * - Real destination address: MAILTO_SUPPORT_EMAIL (support.yaadonkakarvaan@gmail.com)
  * 
  * Centralized with src/config/emailConfig.ts so that updating MAILTO_SUPPORT_EMAIL
  * automatically switches the destination across both frontend and backend.
  */
 
 export const PUBLIC_SUPPORT_EMAIL = DISPLAY_SUPPORT_EMAIL;
-export const DESTINATION_SUPPORT_EMAIL = MAILTO_SUPPORT_EMAIL;
+export const DESTINATION_SUPPORT_EMAIL = MAILTO_SUPPORT_EMAIL.replace(/^mailto:/i, '');
 
 /**
  * Resolves the destination email address for an inbound message targeting support@ykk.online.

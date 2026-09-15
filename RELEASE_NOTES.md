@@ -1,22 +1,67 @@
-# Release Notes — Yaadon Ka Karwaan v6.2.0 (Media Manager Final Cleanup Patch)
+# Release Notes — Yaadon Ka Karwaan
 
-## Overview
-Yaadon Ka Karwaan (यादों का कारवाँ) v6.2.0 is the final media manager cleanup release, engineered to eliminate native Chrome/Android media notifications and background playback leakage the moment the app or tab transitions to the background.
+## Version 9.0.0 — Final Production Polish & Master Architecture Release (v9.0.0)
 
-## Key Changes in v6.2.0
+### Highlights & Major Upgrades
 
-### 1. Instant Background Media Session & Notification Eviction
-- **Unconditional Background Teardown**: Upon `visibilitychange` (`document.visibilityState === 'hidden'`), `pagehide`, `freeze`, `blur`, and `beforeunload`, all playback audio is paused immediately.
-- **MediaSession State & Metadata Reset**: `navigator.mediaSession.playbackState` is set to `'none'`, `metadata` is cleared to `null`, and `navigator.mediaSession.setPositionState()` is reset.
-- **Complete Action Handler Unregistration**: All media session action handlers (`play`, `pause`, `nexttrack`, `previoustrack`, `stop`, `seekto`, `seekbackward`, `seekforward`, `skipad`) are set to `null`.
-- **Background Invocation Guard**: Even if the operating system delays notification dismissal, all action handler execution pathways are strictly guarded against firing while `document.visibilityState === 'hidden'`.
-- **Manual Resume Enforcement**: Handlers and metadata remain completely cleared and unregistered until the user returns to Yaadon Ka Karwaan in the foreground and explicitly presses Play.
+1. **Global Contact System Fix**:
+   - Standardized the official display support email globally to `support@ykk.online`.
+   - Wired backend `mailto:` destination to `mailto:support.yaadonkakarvaan@gmail.com` without ever exposing the Gmail address visually in the client UI.
+   - Updated creator Instagram presence to `@_piyush0609` (`https://instagram.com/_piyush0609`).
+   - Synchronized across About Screen, Support Screen, Contact Section, Footer, Share Screen, Schema JSON-LD, `llms.txt`, and `.well-known/ai-plugin.json`.
 
-### 2. Service Worker & Mobile Data Optimization
-- **Cache Version**: Updated to `ykk-static-v6.2`.
-- **Automated Eviction**: Automatically purges all prior caches (`ykk-static-v6.1`, `ykk-static-v6`, `ykk-static-v5`, etc.) on activation.
-- **Lazy On-Demand Caching**: Static backgrounds and assets are cached only when actively used.
-- **Direct Stream Bypass**: YouTube, Google Video, and audio streams strictly bypass Service Worker interception.
+2. **Complete Storytelling About Screen Rebuild**:
+   - **Hero Header**: Vintage vinyl and brand logo display, warm wooden texture backdrop, and tagline *"यादें, जो दिल के करीब हैं..."*.
+   - **Section 1 (The Genesis)**: Narrative on why Yaadon Ka Karwaan was created — reviving the warmth of radio, family evenings, and analogue soul.
+   - **Section 2 (Decades of Melody)**: Six interactive vintage timeline cards (1950s The Golden Dawn through 2000s Millennial Classics) with signature artists and mood descriptions.
+   - **Section 3 (Crafted with Care)**: Highlights showcasing 570+ curated songs, the authentic interactive radio experience, vintage atmosphere, zero advertisements, and uninterrupted streaming.
+   - **Section 4 (Credits & Creator)**: Created by Piyush Sharma with quick contact and Instagram links.
+   - **Footer**: Centered vintage logo with copyright and nostalgic closure.
 
-### 3. Production SEO & Cloudflare Pages Static Deployment
-- Pure static build artifacts in `dist/` with `_headers`, `_redirects`, `manifest.webmanifest`, `robots.txt`, `sitemap.xml`, and `sw.js`.
+3. **Native-First Sharing Architecture**:
+   - Prioritizes `navigator.share()` for immediate system share dialog on mobile devices.
+   - Elegant bottom-sheet / modal fallback for desktop or unsupported environments.
+   - Quick one-tap copy button with instant toast feedback (*"Copied to clipboard."*).
+   - Direct share channels: WhatsApp, Telegram, X (Twitter), and Instagram profile copy.
+   - Zero marketing poster attachments.
+
+4. **Complete Elimination of Promotional Poster System**:
+   - Deleted `poster.png`, `poster.webp`, and `poster.avif`.
+   - Removed all marketing hero scripts and build pipeline references.
+   - Replaced OpenGraph and Twitter social cards with `weblogo.png` (512x512).
+
+5. **Canonical SEO Architecture**:
+   - Rebuilt all canonical URLs to strictly use clean pathnames rather than query parameters.
+   - 19 indexed canonical URLs: `/`, 6 era landings (`/1950sera`–`/2000sera`), 6 era queues (`/1950s`–`/2000s`), and 6 menu screens (`/menu`, `/menu-favorites`, `/menu-theme`, `/menu-support`, `/menu-about`, `/menu-legal`).
+   - Dynamic client and server synchronization of document title, meta descriptions, canonical link, and OpenGraph/Twitter cards.
+   - Explicit `noindex, nofollow` on `/404` and unknown routes.
+
+6. **Sitemap & Search Engine Metadata Rebuild**:
+   - Rebuilt `sitemap.xml` to include exactly the 19 canonical routes with appropriate priority weights.
+   - Updated `robots.txt` with `Disallow: /404`.
+   - Synchronized `llms.txt`, `.well-known/ai-plugin.json`, and `openapi.yaml`.
+
+7. **Real 404 FM Signal Lost Experience**:
+   - Dedicated retro 404 screen featuring CRT scanlines, vintage radio static background, and lazy-loaded Shinchan companion animation.
+   - Action controls: *"Tune Me Back Home"*, *"Play Random Era"*, and *"Go Back"*.
+   - Emits HTTP 404 status on server-side requests and sets `noindex, nofollow`.
+
+8. **PWA Standalone & Offline Resilience**:
+   - Set manifest orientation to `portrait-primary` and display to `standalone`.
+   - Theme and background colors set to `#120b08`.
+   - Service Worker cache bumped to `ykk-static-v9.0`.
+   - Custom retro-styled offline fallback page with *"Retry Connection"* and *"Return to Radio"* buttons.
+
+9. **History & Navigation Hardening**:
+   - Strict `window.history.pushState` navigation across all screens.
+   - Automatic scroll restoration to top on route navigation.
+   - Full browser back and forward button support.
+
+---
+
+## Previous Releases
+
+### Version 6.2.0 — Media Manager Final Cleanup Patch
+- Instant background media session and notification teardown upon `visibilitychange`.
+- Cache version updated to `ykk-static-v6.2`.
+- Pure static build artifacts for Cloudflare Pages and Express.

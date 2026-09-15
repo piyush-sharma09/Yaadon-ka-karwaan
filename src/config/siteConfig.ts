@@ -19,32 +19,56 @@ export const CANONICAL_URL = 'https://yaadon-ka-karwaan.online/';
  * Preserves canonical information architecture (eras, views, songs) while
  * stripping tracking garbage (utm_*, fbclid, si, etc.).
  */
+const CANONICAL_PATHS = new Set([
+  '/',
+  '/index.html',
+  '/1950sera',
+  '/1960sera',
+  '/1970sera',
+  '/1980sera',
+  '/1990sera',
+  '/2000sera',
+  '/1950s',
+  '/1960s',
+  '/1970s',
+  '/1980s',
+  '/1990s',
+  '/2000s',
+  '/menu',
+  '/menu-favorites',
+  '/menu-theme',
+  '/menu-support',
+  '/menu-about',
+  '/menu-legal',
+]);
+
 export function resolveCanonicalUrl(rawUrl?: string): string {
   const origin = DEFAULT_PRODUCTION_ORIGIN;
   const targetUrl = rawUrl || (typeof window !== 'undefined' ? window.location.href : '');
   if (!targetUrl) return `${origin}/`;
   try {
     const parsed = new URL(targetUrl, origin);
-    const params = parsed.searchParams;
+    const pathname = parsed.pathname.toLowerCase().replace(/\/+$/, '') || '/';
 
-    const era = params.get('era');
-    const song = params.get('song');
-    const view = params.get('view');
-    const theme = params.get('theme');
-
-    const canonicalParams = new URLSearchParams();
-    if (era && ['1950s', '1960s', '1970s', '1980s', '1990s', '2000s'].includes(era)) {
-      canonicalParams.set('era', era);
-    } else if (song && /^(1950s|1960s|1970s|1980s|1990s|2000s)-\d+$/.test(song)) {
-      canonicalParams.set('song', song);
-    } else if (view && ['about', 'support', 'legal', 'queue', 'favorites', 'theme'].includes(view)) {
-      canonicalParams.set('view', view);
-    } else if (theme && ['street-sunset', 'railway-sunset', 'marine-drive-night', 'monsoon-cafe', 'vintage-courtyard'].includes(theme)) {
-      canonicalParams.set('theme', theme);
+    if (pathname === '/' || pathname === '/index.html') return `${origin}/`;
+    if (CANONICAL_PATHS.has(pathname)) {
+      return `${origin}${pathname}`;
     }
 
-    const queryStr = canonicalParams.toString();
-    return queryStr ? `${origin}/?${queryStr}` : `${origin}/`;
+    // Support legacy query param migration
+    const era = parsed.searchParams.get('era');
+    const view = parsed.searchParams.get('view');
+    if (view && ['about', 'support', 'legal', 'favorites', 'theme'].includes(view)) {
+      return `${origin}/menu-${view}`;
+    }
+    if (view === 'queue' && era && ['1950s', '1960s', '1970s', '1980s', '1990s', '2000s'].includes(era)) {
+      return `${origin}/${era}`;
+    }
+    if (era && ['1950s', '1960s', '1970s', '1980s', '1990s', '2000s'].includes(era)) {
+      return `${origin}/${era}era`;
+    }
+
+    return `${origin}/`;
   } catch {
     return `${origin}/`;
   }

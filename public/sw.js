@@ -1,5 +1,5 @@
 // Service Worker for Yaadon Ka Karwaan PWA
-const CACHE_NAME = 'ykk-static-v8.0';
+const CACHE_NAME = 'ykk-static-v9.0';
 
 // Core shell assets pre-cached on install (strictly static UI shell, icons, manifest)
 const STATIC_ASSETS = [
@@ -171,7 +171,7 @@ self.addEventListener('fetch', (event) => {
           // Ignore cache match errors during fallback
         }
         return new Response(
-          '<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><title>Yaadon Ka Karwaan</title></head><body><p>Offline</p></body></html>',
+          '<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Radio Signal Offline | Yaadon Ka Karwaan</title><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#120b08;color:#fef3c7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem;text-align:center}.card{background:rgba(24,15,10,.95);border:1px solid rgba(245,158,11,.3);border-radius:1.5rem;padding:2.5rem 2rem;max-width:440px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.8)}.badge{display:inline-block;padding:.25rem .75rem;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.4);color:#fbbf24;font-size:.75rem;font-weight:700;letter-spacing:.05em;border-radius:9999px;margin-bottom:1rem;text-transform:uppercase}h1{font-size:1.5rem;font-weight:700;color:#fef3c7;margin-bottom:.5rem;font-family:Georgia,serif}p{font-size:.875rem;color:#d1d5db;line-height:1.6;margin-bottom:1.5rem}.btn-group{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}.btn{padding:.75rem 1.5rem;border-radius:.75rem;font-size:.875rem;font-weight:700;cursor:pointer;text-decoration:none;transition:all .2s;border:none}.btn-primary{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#120b08}.btn-secondary{background:rgba(255,255,255,.1);color:#fef3c7;border:1px solid rgba(255,255,255,.2)}</style></head><body><div class="card"><div class="badge">Radio Signal Lost</div><h1>यादों का कारवाँ</h1><p>Radio broadcast is currently unavailable offline. Please check your internet connection to tune back into timeless Bollywood memories.</p><div class="btn-group"><button class="btn btn-primary" onclick="window.location.reload()">Retry Connection</button><a class="btn btn-secondary" href="/">Go Home</a></div></div></body></html>',
           {
             status: 503,
             statusText: 'Service Unavailable',

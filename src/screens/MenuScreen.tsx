@@ -17,6 +17,7 @@ import { SpotifyProvider } from '../services/spotifyProvider';
 import { YOUTUBE_PLAYLIST_URL } from '../data/playlistData';
 import { ThemeConfig } from '../types';
 import { SpotifyLogo, YouTubeMusicLogo } from '../components/BrandIcons';
+import { triggerShare } from '../utils/shareUtils';
 import { navigate, goBack } from '../router';
 
 interface MenuScreenProps {
@@ -112,7 +113,7 @@ export const MenuScreen: React.FC<MenuScreenProps> = React.memo(({
         <div className="flex flex-col gap-3">
           {/* 1. SHARE RADIO / INVITE FRIENDS */}
           <button
-            onClick={onOpenShare}
+            onClick={() => triggerShare(onOpenShare)}
             className="w-full text-left p-4 rounded-2xl bg-gradient-to-r from-amber-500/20 via-amber-600/15 to-transparent border border-amber-400/50 hover:border-amber-300 text-white transition-all duration-200 group active:scale-98 cursor-pointer shadow-md"
           >
             <div className="flex items-center justify-between">

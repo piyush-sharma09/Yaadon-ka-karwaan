@@ -18,6 +18,8 @@ import {
   RouteType, 
   parseRoute, 
   getRouteTitle, 
+  getCanonicalUrl,
+  updateRouteSeo,
   navigate, 
   replaceRoute, 
   VALID_ERAS 
@@ -363,19 +365,19 @@ export function App() {
     const handlePopState = () => {
       const nextRoute = parseRoute(window.location.pathname);
       setRoute(nextRoute);
-      document.title = getRouteTitle(nextRoute);
+      updateRouteSeo(nextRoute);
     };
 
-    // Set initial document title
-    document.title = getRouteTitle(route);
+    // Set initial document title and canonical URL
+    updateRouteSeo(route);
 
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Synchronize document title on route changes
+  // Synchronize document title and canonical URL on route changes
   useEffect(() => {
-    document.title = getRouteTitle(route);
+    updateRouteSeo(route);
   }, [route]);
 
   const handleGoHome = useCallback(() => {

@@ -23,6 +23,7 @@ import { PresenceInfo, ThemeConfig } from '../types';
 import { formatOnlineCount } from '../utils/formatters';
 import { SpotifyLogo, YouTubeMusicLogo } from './BrandIcons';
 import { getPublicOrigin } from '../config/siteConfig';
+import { triggerShare } from '../utils/shareUtils';
 import { navigate } from '../router';
 
 interface HeaderProps {
@@ -111,49 +112,9 @@ export const Header: React.FC<HeaderProps> = React.memo(({
     SpotifyProvider.openExternalPlaylist();
   };
 
-  const handleDirectShare = async () => {
+  const handleDirectShare = () => {
     setIsMenuOpen(false);
-    const shareUrl = getPublicOrigin();
-
-    const shareTitle = 'यादों का कारवाँ — Evergreen Retro Hindi Radio';
-    const shareText = `🎙️ Found something really beautiful...\n\nIf you love classic Hindi songs, this is worth opening once. ❤️\n\nयादों का कारवाँ isn't just a music website — it's a nostalgic journey through Bollywood eras (1950s–2000s).\n\nWhat you'll find:\n\n✨ Era Safar — travel decade by decade through 6 golden eras.\n🎵 Timeless classics from Lata, Kishore, Rafi, Mukesh, Asha, Sonu, KK, and many more.\n🌆 Beautiful hand-painted nostalgic themes that change the entire vibe.\n📻 A retro music player made for pure nostalgia.\n\nTrust me, headphones laga ke open karna. 🎧\n\n👇 Visit the link below and experience it yourself.\n${shareUrl}`;
-
-    if (typeof navigator !== 'undefined' && navigator.share) {
-      try {
-        let posterFile: File | null = null;
-        try {
-          const res = await fetch('/poster.png');
-          if (res.ok) {
-            const blob = await res.blob();
-            if (blob && blob.size > 0) {
-              posterFile = new File([blob], 'poster.png', { type: 'image/png' });
-            }
-          }
-        } catch {
-          // safe fallback without file
-        }
-
-        const shareData: ShareData = {
-          title: shareTitle,
-          text: shareText,
-          url: shareUrl,
-        };
-
-        if (posterFile && navigator.canShare && navigator.canShare({ files: [posterFile] })) {
-          shareData.files = [posterFile];
-        }
-
-        await navigator.share(shareData);
-        return;
-      } catch (err: unknown) {
-        if (err && typeof err === 'object' && 'name' in err && (err as { name: string }).name === 'AbortError') {
-          return; // user simply closed picker
-        }
-      }
-    }
-
-    // If native share is not supported or failed, open the rich share modal
-    onOpenShare();
+    triggerShare(onOpenShare);
   };
 
   return (

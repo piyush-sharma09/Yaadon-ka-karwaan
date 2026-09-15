@@ -55,6 +55,7 @@ interface SitemapUrl {
 function generateSitemapContent(_origin: string, lastmod: string): string {
   const canonicalOrigin = 'https://yaadon-ka-karwaan.online';
   const urls: SitemapUrl[] = [
+    // 1. Canonical Homepage
     {
       loc: `${canonicalOrigin}/`,
       lastmod,
@@ -62,12 +63,12 @@ function generateSitemapContent(_origin: string, lastmod: string): string {
       priority: '1.0',
       image: {
         loc: `${canonicalOrigin}/weblogo.png`,
-        title: 'Yaadon Ka Karwaan (यादों का कारवाँ) - Vintage Hindi Radio',
+        title: 'Yaadon Ka Karwaan (यादों का कारवाँ) - Evergreen Retro Hindi Radio',
       },
     },
-    // The Six Authoritative Golden Era Radio Channels (Primary Information Architecture)
+    // 2. Canonical Era Landing Screens (/<era>era)
     {
-      loc: `${canonicalOrigin}/?era=1950s`,
+      loc: `${canonicalOrigin}/1950sera`,
       lastmod,
       changefreq: 'weekly',
       priority: '0.9',
@@ -77,7 +78,7 @@ function generateSitemapContent(_origin: string, lastmod: string): string {
       },
     },
     {
-      loc: `${canonicalOrigin}/?era=1960s`,
+      loc: `${canonicalOrigin}/1960sera`,
       lastmod,
       changefreq: 'weekly',
       priority: '0.9',
@@ -87,7 +88,7 @@ function generateSitemapContent(_origin: string, lastmod: string): string {
       },
     },
     {
-      loc: `${canonicalOrigin}/?era=1970s`,
+      loc: `${canonicalOrigin}/1970sera`,
       lastmod,
       changefreq: 'weekly',
       priority: '0.9',
@@ -97,7 +98,7 @@ function generateSitemapContent(_origin: string, lastmod: string): string {
       },
     },
     {
-      loc: `${canonicalOrigin}/?era=1980s`,
+      loc: `${canonicalOrigin}/1980sera`,
       lastmod,
       changefreq: 'weekly',
       priority: '0.9',
@@ -107,7 +108,7 @@ function generateSitemapContent(_origin: string, lastmod: string): string {
       },
     },
     {
-      loc: `${canonicalOrigin}/?era=1990s`,
+      loc: `${canonicalOrigin}/1990sera`,
       lastmod,
       changefreq: 'weekly',
       priority: '0.9',
@@ -117,7 +118,7 @@ function generateSitemapContent(_origin: string, lastmod: string): string {
       },
     },
     {
-      loc: `${canonicalOrigin}/?era=2000s`,
+      loc: `${canonicalOrigin}/2000sera`,
       lastmod,
       changefreq: 'weekly',
       priority: '0.9',
@@ -126,24 +127,127 @@ function generateSitemapContent(_origin: string, lastmod: string): string {
         title: '2000s Millennial Bollywood Classics (नई सदी के नगमे)',
       },
     },
-    // Primary Architectural Content Views
+    // 3. Canonical Era Queue Screens (/<era>)
     {
-      loc: `${canonicalOrigin}/?view=about`,
+      loc: `${canonicalOrigin}/1950s`,
       lastmod,
-      changefreq: 'monthly',
+      changefreq: 'weekly',
+      priority: '0.8',
+      image: {
+        loc: `${canonicalOrigin}/weblogo.png`,
+        title: '1950s Queue & Tracklist — Yaadon Ka Karwaan',
+      },
+    },
+    {
+      loc: `${canonicalOrigin}/1960s`,
+      lastmod,
+      changefreq: 'weekly',
+      priority: '0.8',
+      image: {
+        loc: `${canonicalOrigin}/weblogo.png`,
+        title: '1960s Queue & Tracklist — Yaadon Ka Karwaan',
+      },
+    },
+    {
+      loc: `${canonicalOrigin}/1970s`,
+      lastmod,
+      changefreq: 'weekly',
+      priority: '0.8',
+      image: {
+        loc: `${canonicalOrigin}/weblogo.png`,
+        title: '1970s Queue & Tracklist — Yaadon Ka Karwaan',
+      },
+    },
+    {
+      loc: `${canonicalOrigin}/1980s`,
+      lastmod,
+      changefreq: 'weekly',
+      priority: '0.8',
+      image: {
+        loc: `${canonicalOrigin}/weblogo.png`,
+        title: '1980s Queue & Tracklist — Yaadon Ka Karwaan',
+      },
+    },
+    {
+      loc: `${canonicalOrigin}/1990s`,
+      lastmod,
+      changefreq: 'weekly',
+      priority: '0.8',
+      image: {
+        loc: `${canonicalOrigin}/weblogo.png`,
+        title: '1990s Queue & Tracklist — Yaadon Ka Karwaan',
+      },
+    },
+    {
+      loc: `${canonicalOrigin}/2000s`,
+      lastmod,
+      changefreq: 'weekly',
+      priority: '0.8',
+      image: {
+        loc: `${canonicalOrigin}/weblogo.png`,
+        title: '2000s Queue & Tracklist — Yaadon Ka Karwaan',
+      },
+    },
+    // 4. Canonical Dedicated Screens
+    {
+      loc: `${canonicalOrigin}/menu`,
+      lastmod,
+      changefreq: 'weekly',
+      priority: '0.8',
+      image: {
+        loc: `${canonicalOrigin}/weblogo.png`,
+        title: 'Menu & Destinations — Yaadon Ka Karwaan',
+      },
+    },
+    {
+      loc: `${canonicalOrigin}/menu-favorites`,
+      lastmod,
+      changefreq: 'weekly',
       priority: '0.7',
+      image: {
+        loc: `${canonicalOrigin}/weblogo.png`,
+        title: 'Favorite Bollywood Songs — Yaadon Ka Karwaan',
+      },
     },
     {
-      loc: `${canonicalOrigin}/?view=support`,
+      loc: `${canonicalOrigin}/menu-theme`,
+      lastmod,
+      changefreq: 'weekly',
+      priority: '0.7',
+      image: {
+        loc: `${canonicalOrigin}/weblogo.png`,
+        title: 'Nostalgic Themes & Ambience — Yaadon Ka Karwaan',
+      },
+    },
+    {
+      loc: `${canonicalOrigin}/menu-about`,
       lastmod,
       changefreq: 'monthly',
-      priority: '0.6',
+      priority: '0.8',
+      image: {
+        loc: `${canonicalOrigin}/weblogo.png`,
+        title: 'About Yaadon Ka Karwaan — Retro Bollywood Radio',
+      },
     },
     {
-      loc: `${canonicalOrigin}/?view=legal`,
+      loc: `${canonicalOrigin}/menu-support`,
+      lastmod,
+      changefreq: 'monthly',
+      priority: '0.8',
+      image: {
+        loc: `${canonicalOrigin}/weblogo.png`,
+        title: 'Support & Contributions — Yaadon Ka Karwaan',
+      },
+    },
+    {
+      loc: `${canonicalOrigin}/menu-legal`,
       lastmod,
       changefreq: 'monthly',
       priority: '0.5',
+      image: {
+        loc: `${canonicalOrigin}/weblogo.png`,
+        title: 'Legal, Privacy & DMCA — Yaadon Ka Karwaan',
+      },
     },
   ];
 

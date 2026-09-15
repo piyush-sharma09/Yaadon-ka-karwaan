@@ -102,7 +102,7 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({
               alt="Shinchan lost frequency animation"
               width={480}
               height={270}
-              loading="eager"
+              loading="lazy"
               decoding="async"
               onError={() => setGifError(true)}
               className="w-full h-full object-cover select-none"

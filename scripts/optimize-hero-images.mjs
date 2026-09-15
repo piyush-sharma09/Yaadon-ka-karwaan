@@ -110,10 +110,7 @@ async function run() {
     path.join(heroDir, 'hero-desktop.jpg'),
     path.join(heroDir, 'hero-mobile.avif'),
     path.join(heroDir, 'hero-mobile.webp'),
-    path.join(heroDir, 'hero-mobile.jpg'),
-    path.join(publicDir, 'poster.png'),
-    path.join(publicDir, 'poster.webp'),
-    path.join(publicDir, 'poster.avif')
+    path.join(heroDir, 'hero-mobile.jpg')
   ];
 
   const allOutputsExist = outputs.every(f => fs.existsSync(f));
@@ -230,29 +227,6 @@ async function run() {
   });
   console.log(`   -> Generated hero-mobile.jpg: ${formatKb(mJpg.size)} (quality: ${mJpg.quality}) [Target: ~200 KB]\n`);
 
-  // 7. OpenGraph / WhatsApp Poster (1200x630 optimized copy of desktop hero)
-  console.log('7. Generating 1200×630 OpenGraph / WhatsApp Poster (/public/poster.png)...');
-  const posterBuffer = await sharp(desktopPng)
-    .resize(1200, 630, { fit: 'cover', position: 'center' })
-    .png({ quality: 90, compressionLevel: 8 })
-    .toBuffer();
-  fs.writeFileSync(path.join(publicDir, 'poster.png'), posterBuffer);
-  console.log(`   -> Generated public/poster.png (1200×630): ${formatKb(posterBuffer.length)}`);
-
-  const posterWebpBuffer = await sharp(desktopPng)
-    .resize(1200, 630, { fit: 'cover', position: 'center' })
-    .webp({ quality: 85, effort: 6 })
-    .toBuffer();
-  fs.writeFileSync(path.join(publicDir, 'poster.webp'), posterWebpBuffer);
-  console.log(`   -> Generated public/poster.webp (1200×630): ${formatKb(posterWebpBuffer.length)}`);
-
-  const posterAvifBuffer = await sharp(desktopPng)
-    .resize(1200, 630, { fit: 'cover', position: 'center' })
-    .avif({ quality: 80, effort: 6 })
-    .toBuffer();
-  fs.writeFileSync(path.join(publicDir, 'poster.avif'), posterAvifBuffer);
-  console.log(`   -> Generated public/poster.avif (1200×630): ${formatKb(posterAvifBuffer.length)}\n`);
-
   // Write cache file
   const cacheData = {
     generatedAt: new Date().toISOString(),
@@ -264,9 +238,7 @@ async function run() {
       'hero-desktop.jpg': dJpg.size,
       'hero-mobile.avif': mAvif.size,
       'hero-mobile.webp': mWebp.size,
-      'hero-mobile.jpg': mJpg.size,
-      'poster.png': posterBuffer.length,
-      'poster.webp': posterWebpBuffer.length
+      'hero-mobile.jpg': mJpg.size
     }
   };
   fs.writeFileSync(cacheFile, JSON.stringify(cacheData, null, 2));

@@ -7,9 +7,17 @@ import {
   Check, 
   IndianRupee, 
   Sparkles, 
-  Smartphone 
+  Smartphone,
+  Mail
 } from 'lucide-react';
 import { Logo } from '../components/Logo';
+import { InstagramLogo } from '../components/BrandIcons';
+import { 
+  DISPLAY_SUPPORT_EMAIL, 
+  MAILTO_SUPPORT_EMAIL, 
+  INSTAGRAM_HANDLE, 
+  INSTAGRAM_URL 
+} from '../config/emailConfig';
 import { goBack } from '../router';
 
 interface SupportScreenProps {
@@ -374,6 +382,35 @@ export const SupportScreen: React.FC<SupportScreenProps> = React.memo(({ onBack 
                 </>
               )}
             </button>
+          </div>
+        </div>
+
+        {/* SECTION 3: CONTACT & INQUIRIES */}
+        <div className="bg-zinc-900/60 border border-white/10 rounded-2xl p-5 sm:p-6 shadow-lg space-y-3 text-center sm:text-left">
+          <h3 className="text-sm sm:text-base font-bold font-serif text-amber-300 flex items-center justify-center sm:justify-start gap-2">
+            <Mail className="w-4 h-4 text-amber-400" />
+            <span>Questions or Support Inquiries</span>
+          </h3>
+          <p className="text-xs sm:text-sm text-white/80 leading-relaxed font-sans">
+            Need help with a contribution, have feedback, or want to connect with the developer? Reach out anytime:
+          </p>
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 pt-1">
+            <a
+              href={MAILTO_SUPPORT_EMAIL}
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-amber-300 text-xs font-mono transition-colors"
+            >
+              <Mail className="w-3.5 h-3.5" />
+              <span>{DISPLAY_SUPPORT_EMAIL}</span>
+            </a>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-pink-500/15 hover:bg-pink-500/25 border border-pink-500/30 text-pink-300 text-xs font-serif transition-colors"
+            >
+              <InstagramLogo className="w-3.5 h-3.5" />
+              <span>{INSTAGRAM_HANDLE}</span>
+            </a>
           </div>
         </div>
 

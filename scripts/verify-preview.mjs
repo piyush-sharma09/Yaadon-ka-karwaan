@@ -48,23 +48,28 @@ if (fs.existsSync(shinchanPath)) {
   check('Shinchan GIF size is valid (~358 KB)', stat.size > 350000 && stat.size < 400000, `(${stat.size} bytes)`);
 }
 
-// 3. Asset Integrity: Poster Image
+// 3. Asset Integrity: Removal of Promotional Poster System
 const posterPath = path.join(rootDir, 'public', 'poster.png');
-check('Poster exists at public/poster.png', fs.existsSync(posterPath));
-if (fs.existsSync(posterPath)) {
-  const meta = await sharp(posterPath).metadata();
-  check('Poster dimensions are 1200x630', meta.width === 1200 && meta.height === 630, `(${meta.width}x${meta.height})`);
-}
+const posterWebpPath = path.join(rootDir, 'public', 'poster.webp');
+const posterAvifPath = path.join(rootDir, 'public', 'poster.avif');
+check('Poster removed: public/poster.png does not exist', !fs.existsSync(posterPath));
+check('Poster removed: public/poster.webp does not exist', !fs.existsSync(posterWebpPath));
+check('Poster removed: public/poster.avif does not exist', !fs.existsSync(posterAvifPath));
 
-// 4. Homepage Purity Check
+// 4. Homepage Purity & Social Metadata Check
 const indexHtmlContent = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf-8');
 const heroTsxContent = fs.readFileSync(path.join(rootDir, 'src', 'components', 'Hero.tsx'), 'utf-8');
+const headerTsxContent = fs.readFileSync(path.join(rootDir, 'src', 'components', 'Header.tsx'), 'utf-8');
+const shareModalContent = fs.readFileSync(path.join(rootDir, 'src', 'components', 'ShareModal.tsx'), 'utf-8');
 
 check('Hero.tsx has no poster references', !heroTsxContent.includes('poster.png') && !heroTsxContent.includes('poster.webp'));
 check('Hero.tsx has no hero-desktop/mobile references', !heroTsxContent.includes('hero-desktop') && !heroTsxContent.includes('hero-mobile'));
+check('Header.tsx has no poster fetch', !headerTsxContent.includes('/poster.png'));
+check('ShareModal.tsx has no poster fetch or image', !shareModalContent.includes('/poster.png') && !shareModalContent.includes('/poster.webp'));
 check('index.html has no hero image preloads', !indexHtmlContent.includes('hero-desktop.avif') && !indexHtmlContent.includes('hero-mobile.avif'));
 check('index.html has no poster preloads', !indexHtmlContent.includes('rel="preload" as="image" href="/poster.png"'));
-check('index.html retains og:image pointing to /poster.png', indexHtmlContent.includes('property="og:image" content="https://yaadon-ka-karwaan.online/poster.png"'));
+check('index.html og:image points to /weblogo.png', indexHtmlContent.includes('property="og:image" content="https://yaadon-ka-karwaan.online/weblogo.png"'));
+check('index.html schema uses support@ykk.online', indexHtmlContent.includes('"email":"support@ykk.online"'));
 
 // 5. 404 View Isolation Check
 const notFoundViewContent = fs.readFileSync(path.join(rootDir, 'src', 'components', 'NotFoundView.tsx'), 'utf-8');

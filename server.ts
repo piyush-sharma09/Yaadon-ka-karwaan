@@ -11,30 +11,54 @@ const PORT = 3000;
 const isProduction = process.env.NODE_ENV === 'production' || (typeof __filename !== 'undefined' && __filename.includes('dist'));
 const CANONICAL_ORIGIN = 'https://yaadon-ka-karwaan.online';
 
+export const CANONICAL_ROUTES = new Set([
+  '/',
+  '/index.html',
+  '/1950sera',
+  '/1960sera',
+  '/1970sera',
+  '/1980sera',
+  '/1990sera',
+  '/2000sera',
+  '/1950s',
+  '/1960s',
+  '/1970s',
+  '/1980s',
+  '/1990s',
+  '/2000s',
+  '/menu',
+  '/menu-favorites',
+  '/menu-theme',
+  '/menu-support',
+  '/menu-about',
+  '/menu-legal',
+]);
+
 function resolveCanonicalUrl(reqUrl?: string): string {
   if (!reqUrl) return `${CANONICAL_ORIGIN}/`;
   try {
     const parsed = new URL(reqUrl, CANONICAL_ORIGIN);
-    const params = parsed.searchParams;
+    const pathname = parsed.pathname.toLowerCase().replace(/\/+$/, '') || '/';
 
-    const era = params.get('era');
-    const song = params.get('song');
-    const view = params.get('view');
-    const theme = params.get('theme');
-
-    const canonicalParams = new URLSearchParams();
-    if (era && ['1950s', '1960s', '1970s', '1980s', '1990s', '2000s'].includes(era)) {
-      canonicalParams.set('era', era);
-    } else if (song && /^(1950s|1960s|1970s|1980s|1990s|2000s)-\d+$/.test(song)) {
-      canonicalParams.set('song', song);
-    } else if (view && ['about', 'support', 'legal', 'queue', 'favorites', 'theme'].includes(view)) {
-      canonicalParams.set('view', view);
-    } else if (theme && ['street-sunset', 'railway-sunset', 'marine-drive-night', 'monsoon-cafe', 'vintage-courtyard'].includes(theme)) {
-      canonicalParams.set('theme', theme);
+    if (pathname === '/' || pathname === '/index.html') return `${CANONICAL_ORIGIN}/`;
+    if (CANONICAL_ROUTES.has(pathname)) {
+      return `${CANONICAL_ORIGIN}${pathname}`;
     }
 
-    const queryStr = canonicalParams.toString();
-    return queryStr ? `${CANONICAL_ORIGIN}/?${queryStr}` : `${CANONICAL_ORIGIN}/`;
+    // Support legacy query param migration
+    const era = parsed.searchParams.get('era');
+    const view = parsed.searchParams.get('view');
+    if (view && ['about', 'support', 'legal', 'favorites', 'theme'].includes(view)) {
+      return `${CANONICAL_ORIGIN}/menu-${view}`;
+    }
+    if (view === 'queue' && era && ['1950s', '1960s', '1970s', '1980s', '1990s', '2000s'].includes(era)) {
+      return `${CANONICAL_ORIGIN}/${era}`;
+    }
+    if (era && ['1950s', '1960s', '1970s', '1980s', '1990s', '2000s'].includes(era)) {
+      return `${CANONICAL_ORIGIN}/${era}era`;
+    }
+
+    return `${CANONICAL_ORIGIN}/`;
   } catch {
     return `${CANONICAL_ORIGIN}/`;
   }
@@ -380,7 +404,8 @@ async function startServer() {
       res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, must-revalidate, stale-while-revalidate=86400');
       res.setHeader('Link', '</appicon-256.webp>; rel=preload; as=image; fetchpriority=high, <https://fonts.googleapis.com>; rel=preconnect, <https://fonts.gstatic.com>; rel=preconnect; crossorigin');
 
-      const isKnown = req.path === '/' || req.path === '/index.html';
+      const normalizedPath = req.path.toLowerCase().replace(/\/+$/, '') || '/';
+      const isKnown = CANONICAL_ROUTES.has(normalizedPath);
       const indexPath = path.join(distPath, 'index.html');
       if (fs.existsSync(indexPath)) {
         let html = fs.readFileSync(indexPath, 'utf-8');

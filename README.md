@@ -1,4 +1,4 @@
-# यादों का कारवां (Yaadon Ka Karwaan)
+# यादों का कारवां (Yaadon Ka Karwaan) — v9.0.0
 
 > **यादें, जो दिल के करीब हैं** — A nostalgic Indian music experience inspired by vintage memories, timeless Hindi melodies, old streets, and warm evening light.
 
@@ -8,17 +8,43 @@
 
 **यादों का कारवां** is a dedicated, ambient listening experience that curates golden eras of Indian cinema and classical nostalgia across 6 iconic decades: **1950s, 1960s, 1970s, 1980s, 1990s, and 2000s**.
 
-The application is engineered as a single-screen, immersive visual and auditory journey featuring:
-- High-definition Indian street aesthetic backgrounds (adaptive portrait/landscape composition).
-- Dedicated vinyl playback engine powered by the YouTube IFrame API.
-- Complete 570+ master song catalog spanning 1950s through 2000s with verified artist, movie, and year metadata.
-- Seamless continuous queue playback with automatic fallbacks, shuffle, and repeat modes.
-- Nostalgic radio tuner era selector (1950s – 2000s).
-- Isolated high-performance progress bar updates (250ms interval with zero full-page re-renders).
-- Real-time active listener presence backed by 100% client-side Indian Standard Time (IST) model.
-- Direct external links to official YouTube Music and Spotify playlists.
-- Era Safar journey explorer, About dialog, Special Thanks, and UPI/QR support.
-- Fully offline-capable Progressive Web App (PWA) with manifest and service worker.
+The application is engineered as an authentic retro radio experience with dedicated, screen-level destinations:
+- **Interactive Retro Radio Engine**: Authentic vintage dial tuner, amber glow, frequency display, cassette deck animations, and vinyl playback powered by the YouTube IFrame API.
+- **570+ Master Hindi Song Catalog**: Complete timeless collection across 6 decades with verified metadata (singers, composers, lyricists, films, and release years).
+- **Pure Dedicated Screen Architecture**: Real full-screen routing with browser history pushState, back/forward restoration, and zero disruptive popups.
+- **Native-First Sharing**: Immediate system-native share dialog with a retro bottom-sheet fallback (WhatsApp, Telegram, X, Instagram).
+- **Real 404 FM Signal Lost Screen**: Authentic CRT scanlines, vintage static noise, Shinchan companion GIF, and instant tuner recovery controls.
+- **Storytelling About Screen**: Immersive journey detailing why the project exists, decade timelines, craft highlights, and creator credits.
+- **Progressive Web App (PWA)**: Standalone portrait-primary mobile experience with offline resilience, branded fallback page, and instant service worker updates.
+
+---
+
+## 🗺️ Canonical Routing Architecture
+
+Yaadon Ka Karwaan features **19 canonical, clean URLs** (without query parameters) indexed for search engines:
+
+| Category | Canonical URL | Description |
+| :--- | :--- | :--- |
+| **Homepage** | `/` | Interactive Radio Experience (1950s Golden Dawn default) |
+| **Era Landings** | `/1950sera` | 1950s The Golden Dawn (Lata, Rafi, Talat, Naushad) |
+| | `/1960sera` | 1960s Romantic Symphony (Mukesh, Asha, S.D. Burman) |
+| | `/1970sera` | 1970s Evergreen Classics (Kishore, R.D. Burman) |
+| | `/1980sera` | 1980s Ghazals & Soul (Jagjit Singh, Khayyam, Shiv-Hari) |
+| | `/1990sera` | 1990s Cassette Romance (Kumar Sanu, Alka, Udit) |
+| | `/2000sera` | 2000s Millennial Classics (Sonu Nigam, KK, Shreya, Rahman) |
+| **Era Queues** | `/1950s` | 1950s Master Queue & Track Browser |
+| | `/1960s` | 1960s Master Queue & Track Browser |
+| | `/1970s` | 1970s Master Queue & Track Browser |
+| | `/1980s` | 1980s Master Queue & Track Browser |
+| | `/1990s` | 1990s Master Queue & Track Browser |
+| | `/2000s` | 2000s Master Queue & Track Browser |
+| **Menu Screens** | `/menu` | Navigation Hub & Settings |
+| | `/menu-favorites` | Saved Personal Classics & Heart Collection |
+| | `/menu-theme` | Retro Atmospheric Lighting & Street Themes |
+| | `/menu-support` | Contact, Feedback, & Community Support |
+| | `/menu-about` | Story, Mission, Vintage Decade Timelines, & Credits |
+| | `/menu-legal` | Disclaimer, Copyright, & Fair Use Terms |
+| **404 FM** | `/404` | 404 FM Signal Lost Screen (noindex, nofollow) |
 
 ---
 
@@ -27,9 +53,9 @@ The application is engineered as a single-screen, immersive visual and auditory 
 - **Frontend**: React 19, TypeScript, Tailwind CSS v4, Motion, Lucide Icons
 - **Backend / Production Server**: Express 4 with TypeScript compilation via `esbuild` (`dist/server.cjs`)
 - **Audio Engine**: `MusicBrain` state machine & persistent `YouTubeProvider` with user volume persistence
-- **Listener Activity Indicator**: Lightweight client-side IST-based simulation (zero network requests, zero backend dependencies)
-- **Deployment Compatibility**: 100% ready for Cloudflare Pages (static SPA) + Cloudflare Workers / Express custom server / Docker containers
-- **Security**: Strict Content Security Policy (CSP with `frame-ancestors 'self'`), per-client token-bucket rate limiting, IP-level volumetric flood guard, 10kb request body bounds, X-Content-Type-Options, Referrer-Policy, Permissions-Policy
+- **Listener Presence**: Client-side Indian Standard Time (IST) model (zero network requests, zero tracking)
+- **Deployment Compatibility**: Cloudflare Pages (static SPA) + Cloudflare Workers / Express custom server / Docker
+- **Security**: Strict Content Security Policy (CSP with `frame-ancestors 'self'`), IP volumetric flood guard, 10kb request body bounds, X-Content-Type-Options, Referrer-Policy, Permissions-Policy
 
 ---
 
@@ -52,55 +78,27 @@ The server will boot on `http://localhost:3000` with Vite middleware.
 
 ---
 
-## 📦 Production Build & Deployment
+## 📦 Production Verification & Build
 
-### 1. Build
+To verify and produce a release build:
 ```bash
+npm run lint
 npm run build
+npm run optimize:hero
+npm run verify:preview
 ```
-This performs a two-stage build:
-1. `vite build` $\rightarrow$ Outputs optimized, hashed static frontend bundles to `dist/`.
-2. `esbuild server.ts` $\rightarrow$ Compiles the Express production server to CommonJS at `dist/server.cjs`.
 
-### 2. Run Production Server
+Start the production server:
 ```bash
 npm start
 ```
-Starts the production server on `http://0.0.0.0:3000` (or `PORT` environment variable).
+Listens on `http://0.0.0.0:3000` (or the configured `PORT` environment variable).
 
 ---
 
-## ⚙️ Environment Variables
+## 📬 Contact & Creator
 
-All variables are optional. The application boots and runs in local dev and preview without any variables set.
-
-| Variable | Default | Description |
-| :--- | :--- | :--- |
-| `PORT` | `3000` | Port on which the Express server listens. |
-| `NODE_ENV` | `development` | Environment mode (`production` or `development`). |
-| `VITE_PUBLIC_ORIGIN` | `(optional)` | Public canonical origin URL for dynamic sitemap and metadata when deployed to a custom domain. |
-
----
-
-## 📡 API Endpoints
-
-- `GET /api/health` — Lightweight health check endpoint returning server status and timestamp.
-- `GET /sitemap.xml` — Dynamic canonical sitemap XML respecting `VITE_PUBLIC_ORIGIN`.
-
----
-
-## 🛡️ Production & Scalability Notes
-
-1. **Client-Side Live Listener Indicator**:
-   - 100% client-side Indian Standard Time (IST) based activity indicator.
-   - Operates with zero network requests and zero backend dependencies.
-   - Dynamically adapts ranges across morning, afternoon, evening, and night with natural small fluctuations.
-
-2. **Reverse Proxy & HTTPS**:
-   - The server enables `app.set('trust proxy', 1)`. When deploying behind Nginx, Caddy, Cloudflare, or Cloud Run, ensure HTTPS termination passes standard `X-Forwarded-For` and `X-Forwarded-Proto` headers.
-
-3. **YouTube IFrame API Playback**:
-   - Audio is streamed through an authorized offscreen YouTube IFrame.
-   - Embedded videos that restrict third-party playback (Error 150/101) are automatically filtered and skipped to ensure uninterrupted listening.
-
-
+- **Developer**: Piyush Sharma
+- **Instagram**: [@_piyush0609](https://instagram.com/_piyush0609)
+- **Support & Inquiries**: [support@ykk.online](mailto:support.yaadonkakarvaan@gmail.com)
+- **Official Website**: [https://yaadon-ka-karwaan.online](https://yaadon-ka-karwaan.online)

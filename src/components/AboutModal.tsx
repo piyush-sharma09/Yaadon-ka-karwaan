@@ -195,7 +195,7 @@ export const AboutModal: React.FC<AboutModalProps> = React.memo(({ isOpen, onClo
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
               {/* Email */}
               <a
-                href={`mailto:${MAILTO_SUPPORT_EMAIL}`}
+                href={MAILTO_SUPPORT_EMAIL}
                 title={`Email: ${DISPLAY_SUPPORT_EMAIL}`}
                 aria-label={`Send email to ${DISPLAY_SUPPORT_EMAIL}`}
                 className="flex items-center justify-between p-3 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-white/10 text-white transition-all text-xs font-semibold group"

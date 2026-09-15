@@ -379,16 +379,27 @@ async function startServer() {
     app.get('*', (req: Request, res: Response) => {
       res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, must-revalidate, stale-while-revalidate=86400');
       res.setHeader('Link', '</appicon-256.webp>; rel=preload; as=image; fetchpriority=high, <https://fonts.googleapis.com>; rel=preconnect, <https://fonts.gstatic.com>; rel=preconnect; crossorigin');
-      res.setHeader('X-Robots-Tag', 'index, follow');
+
+      const isKnown = req.path === '/' || req.path === '/index.html';
       const indexPath = path.join(distPath, 'index.html');
       if (fs.existsSync(indexPath)) {
-        const canonicalUrl = resolveCanonicalUrl(req.originalUrl);
         let html = fs.readFileSync(indexPath, 'utf-8');
-        // Remove duplicate or conflicting canonical tags and inject single resolved HTTPS canonical
-        html = html.replace(/<link rel="canonical"[^>]*\/?>/gi, '');
-        html = html.replace('</head>', `  <link rel="canonical" id="canonical-url" href="${canonicalUrl}" />\n  </head>`);
-        res.setHeader('Content-Type', 'text/html; charset=utf-8');
-        res.send(html);
+        if (isKnown) {
+          res.setHeader('X-Robots-Tag', 'index, follow');
+          const canonicalUrl = resolveCanonicalUrl(req.originalUrl);
+          // Remove duplicate or conflicting canonical tags and inject single resolved HTTPS canonical
+          html = html.replace(/<link rel="canonical"[^>]*\/?>/gi, '');
+          html = html.replace('</head>', `  <link rel="canonical" id="canonical-url" href="${canonicalUrl}" />\n  </head>`);
+          res.setHeader('Content-Type', 'text/html; charset=utf-8');
+          res.status(200).send(html);
+        } else {
+          // Return proper 404 HTTP status code & noindex header for unknown routes in SPA
+          res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+          html = html.replace(/<link rel="canonical"[^>]*\/?>/gi, '');
+          html = html.replace('</head>', '  <meta name="robots" content="noindex, nofollow" />\n  </head>');
+          res.setHeader('Content-Type', 'text/html; charset=utf-8');
+          res.status(404).send(html);
+        }
       } else {
         res.status(500).send('Production build missing index.html. Run npm run build first.');
       }

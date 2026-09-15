@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback, Suspense, lazy } from 'react';
+import React, { useEffect, useState, useCallback, Suspense } from 'react';
 import { BackgroundLayer } from './components/BackgroundLayer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -108,7 +108,12 @@ const YouTubeHost = React.memo(() => (
 ));
 YouTubeHost.displayName = 'YouTubeHost';
 
-export function App() {
+/**
+ * Full Yaadon Ka Karwaan Radio Application Shell
+ * Only mounted for valid application routes (/, /index.html).
+ * Encapsulates playback engine, YouTubeHost, Header, BackgroundLayer, Player, and audio lifecycle.
+ */
+const RadioApp: React.FC = React.memo(() => {
   const [networkNotice, setNetworkNotice] = useState<string | null>(() => musicBrain.getState().networkNotice);
   const [isQueueOpen, setIsQueueOpen] = useState<boolean>(false);
   const [queueTab, setQueueTab] = useState<import('./types').Era | 'favorites' | undefined>(undefined);
@@ -120,11 +125,6 @@ export function App() {
   const [isThemeOpen, setIsThemeOpen] = useState<boolean>(false);
   const [isSplashDone, setIsSplashDone] = useState<boolean>(false);
   const [isFullScreenMode, setIsFullScreenMode] = useState<boolean>(false);
-  const [isNotFound, setIsNotFound] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    const path = window.location.pathname;
-    return path !== '/' && path !== '/index.html';
-  });
 
   useEffect(() => {
     // Global user gesture unlock listener for mobile autoplay policies (iOS Safari / in-app browsers)
@@ -206,38 +206,13 @@ export function App() {
       }
     });
 
-    // Listen for browser Back / Forward popstate events to toggle 404 vs home
-    const handlePopState = () => {
-      const path = window.location.pathname;
-      setIsNotFound(path !== '/' && path !== '/index.html');
-    };
-    window.addEventListener('popstate', handlePopState);
-
     return () => {
       window.removeEventListener('touchstart', handleFirstUserTouch);
       window.removeEventListener('click', handleFirstUserTouch);
       window.removeEventListener('pointerdown', handleFirstUserTouch);
       window.removeEventListener('beforeunload', handleUnloadCleanup);
-      window.removeEventListener('popstate', handlePopState);
       unsubscribe();
     };
-  }, []);
-
-  const handleGoHome = useCallback(() => {
-    if (typeof window !== 'undefined') {
-      window.history.pushState({}, '', '/');
-    }
-    setIsNotFound(false);
-  }, []);
-
-  const handlePlayRandomEra = useCallback(() => {
-    const allEras: import('./types').Era[] = ['1950s', '1960s', '1970s', '1980s', '1990s', '2000s'];
-    const randomEra = allEras[Math.floor(Math.random() * allEras.length)];
-    if (typeof window !== 'undefined') {
-      window.history.pushState({}, '', `/?era=${randomEra}`);
-    }
-    musicBrain.selectEra(randomEra);
-    setIsNotFound(false);
   }, []);
 
   const handleOpenQueue = useCallback((tab?: import('./types').Era | 'favorites') => {
@@ -317,106 +292,150 @@ export function App() {
   }, []);
 
   return (
+    <div className="relative min-h-[100vh] min-h-[100dvh] w-full overflow-x-hidden font-sans text-white select-none flex flex-col justify-between bg-zinc-950">
+      {/* 0. RETRO VINTAGE RADIO SPLASH SCREEN */}
+      {!isSplashDone && <SplashLoader onFinish={handleFinishSplash} />}
+
+      {/* 0.5 INSTAGRAM IN-APP BROWSER NOTICE (Conditional & Dismissible) */}
+      <InstagramBanner />
+
+      {/* 1. VISUAL INDIAN STREET ATMOSPHERE BACKGROUND LAYER (MULTI-THEME) */}
+      <BackgroundLayer />
+
+      {/* 2. TOP NETWORK / BUFFERING ALERT TOAST */}
+      <NetworkSnackbar
+        message={networkNotice}
+        onDismiss={handleDismissNotice}
+      />
+
+      {/* 4. REAL AUDIO ENGINE: YOUTUBE PLAYER CONTAINER (Active Dom Viewport) */}
+      <YouTubeHost />
+
+      {/* 5. MINIMAL FLOATING TOP HEADER (Always Visible: Time, Listener Count, Menu) */}
+      <Header 
+        onOpenAbout={handleOpenAbout} 
+        onOpenSupport={handleOpenSupport}
+        onOpenShare={handleOpenShare}
+        onOpenLegal={handleOpenLegal}
+        onOpenFavorites={handleOpenFavorites}
+        onOpenTheme={handleOpenTheme}
+        isFullScreenMode={isFullScreenMode}
+        onToggleFullScreen={handleToggleFullScreen}
+      />
+
+      {/* 6. MAIN HERO SECTION (Restored authentic retro radio experience) */}
+      <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-3 sm:px-4 pt-14 sm:pt-16 pb-24 sm:pb-32 min-h-[calc(100vh-120px)] min-h-[calc(100dvh-120px)]">
+        <Hero />
+      </main>
+
+      {/* 7. REFINED FLOATING PLAYER (With Full Screen Immersion & Realtime Unhide Button) */}
+      <Player 
+        onOpenQueue={handleOpenQueue} 
+        isFullScreenMode={isFullScreenMode}
+        onToggleFullScreen={handleToggleFullScreen}
+      />
+
+      {/* 8. DYNAMICALLY LOADED DIALOGS (Loaded on-demand to preserve peak LCP & minimal TBT) */}
+      <Suspense fallback={null}>
+        {isQueueOpen && (
+          <QueueModal
+            isOpen={isQueueOpen}
+            onClose={handleCloseQueue}
+            initialTab={queueTab}
+          />
+        )}
+
+        {isThemeOpen && (
+          <ThemeModal
+            isOpen={isThemeOpen}
+            onClose={handleCloseTheme}
+          />
+        )}
+
+        {isLegalOpen && (
+          <LegalModal
+            isOpen={isLegalOpen}
+            onClose={handleCloseLegal}
+            defaultTab={legalTab}
+          />
+        )}
+
+        {isAboutOpen && (
+          <AboutModal
+            isOpen={isAboutOpen}
+            onClose={handleCloseAbout}
+            onOpenShare={handleOpenShare}
+          />
+        )}
+
+        {isSupportOpen && (
+          <SupportModal
+            isOpen={isSupportOpen}
+            onClose={handleCloseSupport}
+          />
+        )}
+
+        {isShareOpen && (
+          <ShareModal
+            isOpen={isShareOpen}
+            onClose={handleCloseShare}
+          />
+        )}
+      </Suspense>
+    </div>
+  );
+});
+RadioApp.displayName = 'RadioApp';
+
+/**
+ * Validates whether the incoming pathname is an authentic application route.
+ * In Yaadon Ka Karwaan, all deep links (eras, songs, views, themes) are query parameters on / or /index.html.
+ */
+const isKnownRoute = (pathname: string): boolean => {
+  return pathname === '/' || pathname === '/index.html';
+};
+
+export function App() {
+  const [isNotFound, setIsNotFound] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return !isKnownRoute(window.location.pathname);
+  });
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setIsNotFound(!isKnownRoute(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const handleGoHome = useCallback(() => {
+    if (typeof window !== 'undefined') {
+      window.history.pushState({}, '', '/');
+    }
+    setIsNotFound(false);
+  }, []);
+
+  const handlePlayRandomEra = useCallback(() => {
+    const allEras: import('./types').Era[] = ['1950s', '1960s', '1970s', '1980s', '1990s', '2000s'];
+    const randomEra = allEras[Math.floor(Math.random() * allEras.length)];
+    if (typeof window !== 'undefined') {
+      window.history.pushState({}, '', `/?era=${randomEra}`);
+    }
+    musicBrain.selectEra(randomEra);
+    setIsNotFound(false);
+  }, []);
+
+  return (
     <ErrorBoundary>
-      <div className="relative min-h-[100vh] min-h-[100dvh] w-full overflow-x-hidden font-sans text-white select-none flex flex-col justify-between bg-zinc-950">
-        
-        {/* 0. RETRO VINTAGE RADIO SPLASH SCREEN */}
-        {!isSplashDone && <SplashLoader onFinish={handleFinishSplash} />}
-
-        {/* 0.5 INSTAGRAM IN-APP BROWSER NOTICE (Conditional & Dismissible) */}
-        <InstagramBanner />
-
-        {/* 1. VISUAL INDIAN STREET ATMOSPHERE BACKGROUND LAYER (MULTI-THEME) */}
-        <BackgroundLayer />
-
-        {/* 2. TOP NETWORK / BUFFERING ALERT TOAST */}
-        <NetworkSnackbar
-          message={networkNotice}
-          onDismiss={handleDismissNotice}
+      {isNotFound ? (
+        <NotFoundView
+          onGoHome={handleGoHome}
+          onPlayRandomEra={handlePlayRandomEra}
         />
-
-        {/* 4. REAL AUDIO ENGINE: YOUTUBE PLAYER CONTAINER (Active Dom Viewport) */}
-        <YouTubeHost />
-
-        {/* 5. MINIMAL FLOATING TOP HEADER (Always Visible: Time, Listener Count, Menu) */}
-        <Header 
-          onOpenAbout={handleOpenAbout} 
-          onOpenSupport={handleOpenSupport}
-          onOpenShare={handleOpenShare}
-          onOpenLegal={handleOpenLegal}
-          onOpenFavorites={handleOpenFavorites}
-          onOpenTheme={handleOpenTheme}
-          isFullScreenMode={isFullScreenMode}
-          onToggleFullScreen={handleToggleFullScreen}
-        />
-
-        {/* 6. MAIN CONTENT: HERO OR 404 NOT FOUND VIEW */}
-        <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-3 sm:px-4 pt-14 sm:pt-16 pb-24 sm:pb-32 min-h-[calc(100vh-120px)] min-h-[calc(100dvh-120px)]">
-          {isNotFound ? (
-            <NotFoundView
-              onGoHome={handleGoHome}
-              onPlayRandomEra={handlePlayRandomEra}
-            />
-          ) : (
-            <Hero />
-          )}
-        </main>
-
-        {/* 7. REFINED FLOATING PLAYER (With Full Screen Immersion & Realtime Unhide Button) */}
-        <Player 
-          onOpenQueue={handleOpenQueue} 
-          isFullScreenMode={isFullScreenMode}
-          onToggleFullScreen={handleToggleFullScreen}
-        />
-
-        {/* 8. DYNAMICALLY LOADED DIALOGS (Loaded on-demand to preserve peak LCP & minimal TBT) */}
-        <Suspense fallback={null}>
-          {isQueueOpen && (
-            <QueueModal
-              isOpen={isQueueOpen}
-              onClose={handleCloseQueue}
-              initialTab={queueTab}
-            />
-          )}
-
-          {isThemeOpen && (
-            <ThemeModal
-              isOpen={isThemeOpen}
-              onClose={handleCloseTheme}
-            />
-          )}
-
-          {isLegalOpen && (
-            <LegalModal
-              isOpen={isLegalOpen}
-              onClose={handleCloseLegal}
-              defaultTab={legalTab}
-            />
-          )}
-
-          {isAboutOpen && (
-            <AboutModal
-              isOpen={isAboutOpen}
-              onClose={handleCloseAbout}
-              onOpenShare={handleOpenShare}
-            />
-          )}
-
-          {isSupportOpen && (
-            <SupportModal
-              isOpen={isSupportOpen}
-              onClose={handleCloseSupport}
-            />
-          )}
-
-          {isShareOpen && (
-            <ShareModal
-              isOpen={isShareOpen}
-              onClose={handleCloseShare}
-            />
-          )}
-        </Suspense>
-      </div>
+      ) : (
+        <RadioApp />
+      )}
     </ErrorBoundary>
   );
 }

@@ -23,12 +23,13 @@ import { PresenceInfo, ThemeConfig } from '../types';
 import { formatOnlineCount } from '../utils/formatters';
 import { SpotifyLogo, YouTubeMusicLogo } from './BrandIcons';
 import { getPublicOrigin } from '../config/siteConfig';
+import { navigate } from '../router';
 
 interface HeaderProps {
-  onOpenAbout: () => void;
-  onOpenSupport: () => void;
-  onOpenShare: () => void;
-  onOpenLegal: (tab?: 'privacy' | 'dmca' | 'terms') => void;
+  onOpenAbout?: () => void;
+  onOpenSupport?: () => void;
+  onOpenShare?: () => void;
+  onOpenLegal?: (tab?: 'privacy' | 'dmca' | 'terms') => void;
   onOpenFavorites?: () => void;
   onOpenTheme?: () => void;
   isFullScreenMode?: boolean;
@@ -180,7 +181,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
         {/* RIGHT: Hamburger Menu */}
         <div className="flex items-center">
           <button
-            onClick={() => setIsMenuOpen(true)}
+            onClick={() => navigate('/menu')}
             aria-label="Open Navigation Menu"
             title="Menu & Features"
             className="flex items-center gap-2 px-3 py-1.5 sm:px-3.5 sm:py-1.5 rounded-full bg-black/35 hover:bg-black/55 backdrop-blur-md border border-white/15 hover:border-amber-400/40 text-white/90 hover:text-white transition-all duration-200 active:scale-95 shadow-sm cursor-pointer group"
@@ -272,7 +273,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                 <button
                   onClick={() => {
                     setIsMenuOpen(false);
-                    if (onOpenFavorites) onOpenFavorites();
+                    navigate('/menu-favorites');
                   }}
                   className="w-full text-left p-3.5 rounded-2xl bg-zinc-900/70 hover:bg-zinc-850 border border-white/10 hover:border-amber-400/40 text-white transition-all duration-200 group active:scale-98 cursor-pointer shadow-md"
                 >
@@ -299,37 +300,35 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                 </button>
 
                 {/* 3. CHANGE THEME (5 RETRO MOODS) */}
-                {onOpenTheme && (
-                  <button
-                    onClick={() => {
-                      setIsMenuOpen(false);
-                      onOpenTheme();
-                    }}
-                    className="w-full text-left p-3.5 rounded-2xl bg-zinc-900/70 hover:bg-zinc-850 border border-white/10 hover:border-amber-400/40 text-white transition-all duration-200 group active:scale-98 cursor-pointer shadow-md"
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300 shrink-0">
-                          <Palette className="w-5 h-5" />
+                <button
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                    navigate('/menu-theme');
+                  }}
+                  className="w-full text-left p-3.5 rounded-2xl bg-zinc-900/70 hover:bg-zinc-850 border border-white/10 hover:border-amber-400/40 text-white transition-all duration-200 group active:scale-98 cursor-pointer shadow-md"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300 shrink-0">
+                        <Palette className="w-5 h-5" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-xs sm:text-sm font-bold text-white font-serif block">
+                            Change Theme
+                          </span>
+                          <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-amber-400/20 text-amber-300 font-mono font-bold border border-amber-400/30 flex items-center gap-1">
+                            <span>{currentTheme.emoji}</span>
+                            <span className="hidden xs:inline">{currentTheme.name.split(' ')[0]}</span>
+                          </span>
                         </div>
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-xs sm:text-sm font-bold text-white font-serif block">
-                              Change Theme
-                            </span>
-                            <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-amber-400/20 text-amber-300 font-mono font-bold border border-amber-400/30 flex items-center gap-1">
-                              <span>{currentTheme.emoji}</span>
-                              <span className="hidden xs:inline">{currentTheme.name.split(' ')[0]}</span>
-                            </span>
-                          </div>
-                          <p className="text-[11px] text-white/60 font-sans mt-0.5">
-                            Select nostalgic visual atmosphere & background
-                          </p>
-                        </div>
+                        <p className="text-[11px] text-white/60 font-sans mt-0.5">
+                          Select nostalgic visual atmosphere & background
+                        </p>
                       </div>
                     </div>
-                  </button>
-                )}
+                  </div>
+                </button>
 
                 {/* 3.5 FULL SCREEN IMMERSIVE MODE */}
                 {onToggleFullScreen && (
@@ -377,7 +376,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                 <button
                   onClick={() => {
                     setIsMenuOpen(false);
-                    onOpenSupport();
+                    navigate('/menu-support');
                   }}
                   className="w-full text-left p-3.5 rounded-2xl bg-zinc-900/70 hover:bg-zinc-850 border border-white/10 hover:border-rose-400/40 text-white transition-all duration-200 group active:scale-98 cursor-pointer shadow-md"
                 >
@@ -400,7 +399,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                 <button
                   onClick={() => {
                     setIsMenuOpen(false);
-                    onOpenAbout();
+                    navigate('/menu-about');
                   }}
                   className="w-full text-left p-3.5 rounded-2xl bg-zinc-900/70 hover:bg-zinc-850 border border-white/10 hover:border-amber-400/40 text-white transition-all duration-200 group active:scale-98 cursor-pointer shadow-md"
                 >
@@ -447,7 +446,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                 <button
                   onClick={() => {
                     setIsMenuOpen(false);
-                    onOpenLegal('privacy');
+                    navigate('/menu-legal');
                   }}
                   className="hover:text-amber-300 transition-colors cursor-pointer"
                 >
@@ -457,7 +456,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                 <button
                   onClick={() => {
                     setIsMenuOpen(false);
-                    onOpenLegal('terms');
+                    navigate('/menu-legal');
                   }}
                   className="hover:text-amber-300 transition-colors cursor-pointer"
                 >
@@ -467,7 +466,7 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                 <button
                   onClick={() => {
                     setIsMenuOpen(false);
-                    onOpenLegal('dmca');
+                    navigate('/menu-legal');
                   }}
                   className="hover:text-amber-300 transition-colors cursor-pointer"
                 >

@@ -1,3 +1,5 @@
 # Cloudflare Pages Domain Canonicalization
 https://www.yaadon-ka-karwaan.online/* https://yaadon-ka-karwaan.online/:splat 301
 
+# Cloudflare Pages SPA Client-Side Routing Fallback
+/* /index.html 200

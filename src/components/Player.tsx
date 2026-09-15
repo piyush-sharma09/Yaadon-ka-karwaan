@@ -21,11 +21,12 @@ import { MusicBrainState, Era, Track } from '../types';
 import { musicBrain } from '../services/MusicBrain';
 import { youtubeProvider } from '../services/youtubeProvider';
 import { favoritesManager } from '../services/favoritesManager';
+import { navigate } from '../router';
 
 const ERAS_LIST: Era[] = ['1950s', '1960s', '1970s', '1980s', '1990s', '2000s'];
 
 interface PlayerProps {
-  onOpenQueue: (tab?: Era | 'favorites') => void;
+  onOpenQueue?: (tab?: Era | 'favorites') => void;
   state?: MusicBrainState;
   isFullScreenMode?: boolean;
   onToggleFullScreen?: () => void;
@@ -327,12 +328,14 @@ export const Player: React.FC<PlayerProps> = React.memo(({
     if (favs.length > 0) {
       musicBrain.playCustomTracklist(favs);
       musicBrain.setNoticeAutoDismiss(`Playing ${favs.length} Favorite Bollywood Classics`);
+      navigate('/menu-favorites');
     } else {
       musicBrain.dismissNetworkNotice();
       setTimeout(() => {
         musicBrain.setNoticeAutoDismiss(`No favorite songs yet! Tap the golden heart icon on any song to add.`);
       }, 50);
-      onOpenQueue('favorites');
+      if (onOpenQueue) onOpenQueue('favorites');
+      else navigate('/menu-favorites');
     }
   };
 
@@ -400,6 +403,7 @@ export const Player: React.FC<PlayerProps> = React.memo(({
               key={era}
               onClick={() => {
                 musicBrain.selectEra(era);
+                navigate(`/${era}era`);
               }}
               aria-label={`Play ${era} Golden Era`}
               title={`Play 1st Song of ${era} Era`}
@@ -625,7 +629,10 @@ export const Player: React.FC<PlayerProps> = React.memo(({
 
             {/* 5. QUEUE (Open Queue / Tracklist) */}
             <button
-              onClick={() => onOpenQueue()}
+              onClick={() => {
+                if (onOpenQueue) onOpenQueue();
+                else navigate(`/${selectedEra}`);
+              }}
               aria-label="Queue"
               title="Queue (View Tracklist - Ctrl+Q)"
               className="flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white/90 hover:text-white active:scale-95 transition-all cursor-pointer text-xs font-serif"

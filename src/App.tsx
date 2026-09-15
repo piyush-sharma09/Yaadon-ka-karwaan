@@ -133,7 +133,7 @@ const RadioApp: React.FC<RadioAppProps> = React.memo(({ route }) => {
   const [isFullScreenMode, setIsFullScreenMode] = useState<boolean>(false);
 
   const activeNetworkNotice = isSlowConnection
-    ? 'Slow connection — Trying to reconnect / load smoothly…'
+    ? 'Slow connection — Trying to load smoothly…'
     : networkNotice;
 
   // Initialize playback unlock and deep link handling

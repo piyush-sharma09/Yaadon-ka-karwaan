@@ -103,6 +103,9 @@ async function run() {
 
   const currentDesktopStat = getFileStat(desktopPng);
   const currentMobileStat = getFileStat(mobilePng);
+  const ogDir = path.join(publicDir, 'og');
+  const ogPng = path.join(ogDir, 'yaadon-ka-karwaan-og.png');
+  const ogWebp = path.join(ogDir, 'yaadon-ka-karwaan-og.webp');
 
   const outputs = [
     path.join(heroDir, 'hero-desktop.avif'),
@@ -110,7 +113,9 @@ async function run() {
     path.join(heroDir, 'hero-desktop.jpg'),
     path.join(heroDir, 'hero-mobile.avif'),
     path.join(heroDir, 'hero-mobile.webp'),
-    path.join(heroDir, 'hero-mobile.jpg')
+    path.join(heroDir, 'hero-mobile.jpg'),
+    ogPng,
+    ogWebp
   ];
 
   const allOutputsExist = outputs.every(f => fs.existsSync(f));
@@ -227,6 +232,23 @@ async function run() {
   });
   console.log(`   -> Generated hero-mobile.jpg: ${formatKb(mJpg.size)} (quality: ${mJpg.quality}) [Target: ~200 KB]\n`);
 
+  // 7. OpenGraph Social Preview Artwork (1200x630 from approved desktop source)
+  console.log('7. Processing 1200×630 OpenGraph Artwork (/public/og/yaadon-ka-karwaan-og.png)...');
+  if (!fs.existsSync(ogDir)) fs.mkdirSync(ogDir, { recursive: true });
+  const ogPngBuffer = await sharp(desktopPng)
+    .resize(1200, 630, { fit: 'cover', position: 'center' })
+    .png({ quality: 90, compressionLevel: 8 })
+    .toBuffer();
+  fs.writeFileSync(ogPng, ogPngBuffer);
+  console.log(`   -> Generated public/og/yaadon-ka-karwaan-og.png (1200×630): ${formatKb(ogPngBuffer.length)}`);
+
+  const ogWebpBuffer = await sharp(desktopPng)
+    .resize(1200, 630, { fit: 'cover', position: 'center' })
+    .webp({ quality: 85, effort: 6 })
+    .toBuffer();
+  fs.writeFileSync(ogWebp, ogWebpBuffer);
+  console.log(`   -> Generated public/og/yaadon-ka-karwaan-og.webp (1200×630): ${formatKb(ogWebpBuffer.length)}\n`);
+
   // Write cache file
   const cacheData = {
     generatedAt: new Date().toISOString(),
@@ -238,12 +260,14 @@ async function run() {
       'hero-desktop.jpg': dJpg.size,
       'hero-mobile.avif': mAvif.size,
       'hero-mobile.webp': mWebp.size,
-      'hero-mobile.jpg': mJpg.size
+      'hero-mobile.jpg': mJpg.size,
+      'yaadon-ka-karwaan-og.png': ogPngBuffer.length,
+      'yaadon-ka-karwaan-og.webp': ogWebpBuffer.length
     }
   };
   fs.writeFileSync(cacheFile, JSON.stringify(cacheData, null, 2));
 
-  console.log('✓ All hero assets successfully optimized and cached!');
+  console.log('✓ All hero and OG preview assets successfully optimized and cached!');
 }
 
 run().catch((err) => {

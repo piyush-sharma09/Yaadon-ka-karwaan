@@ -85,7 +85,7 @@ export const OfflineScreen: React.FC<OfflineScreenProps> = React.memo(({ onRetry
           id="offline-desc" 
           className="text-xs sm:text-sm text-zinc-300 max-w-xs leading-relaxed font-sans"
         >
-          Check your connection and try again. Your current station and saved state will resume smoothly once signal returns.
+          Check your connection and try again.
         </p>
 
         {/* Transient Retry Feedback Notice */}

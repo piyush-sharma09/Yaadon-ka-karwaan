@@ -1,5 +1,40 @@
 # Release Notes — Yaadon Ka Karwaan
 
+## Version 9.2.0 — Production Fixes, Social Previews, Sharing & Performance Optimization (v9.2.0)
+
+### Highlights & Major Upgrades
+
+1. **Reliable Offline Detection & Restoration**:
+   - Eliminated mandatory `/api/health` dependency for basic offline detection.
+   - Built robust offline detection on native browser primitives (`navigator.onLine`, `window.onoffline`, `window.ononline`, and `document.onvisibilitychange`).
+   - "Try Again" immediately verifies `navigator.onLine` and performs an optional single lightweight probe only when explicitly clicked, smoothly restoring the app, route, and audio state without page reload.
+   - Preserves player deck, volume, selected era, and queue.
+
+2. **Refined Slow Connection UX**:
+   - Conservative network assessment via Network Information API without repetitive probing.
+   - Non-blocking notice: *"Slow connection — Trying to load smoothly…"*, automatically dismissing when network quality recovers.
+
+3. **Restored 1200×630 Social Preview Artwork (OG & Twitter)**:
+   - Recovered exact approved vintage radio artwork from repository history.
+   - Created dedicated production assets at `/public/og/yaadon-ka-karwaan-og.png` and `/public/og/yaadon-ka-karwaan-og.webp` (1200×630).
+   - Synchronized `og:image`, `og:image:secure_url`, `og:image:type`, `og:image:width`, `og:image:height`, and `twitter:image` tags.
+   - Social artwork is strictly for metadata and link preview—never requested or preloaded by the radio homepage runtime.
+
+4. **Refined Native & Fallback Sharing Flow**:
+   - Native system share (`navigator.share()`) remains instant first priority.
+   - Treats image file sharing as a non-blocking progressive enhancement that never delays native share.
+   - User cancellation of native share does not trigger fallback.
+   - Fallback share dialog features the 1200×630 social preview card, descriptive text, *"Copy Message"*, and *"Copy Link"* buttons alongside social messaging shortcuts.
+
+5. **SearchAction Schema Correction**:
+   - Removed nonexistent `SearchAction` from JSON-LD structured data to eliminate search console schema warnings.
+
+6. **PWA & Cache Synchronization**:
+   - Service worker cache version cleanly bumped to `ykk-static-v9.2`.
+   - Removed obsolete `appicon-256.webp` preload link header from server configuration.
+
+---
+
 ## Version 9.1.0 — Production Refinements, SaaS Network Experience & Performance Release (v9.1.0)
 
 ### Highlights & Major Upgrades

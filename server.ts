@@ -201,7 +201,7 @@ const setStaticFileHeaders = (res: Response, filePath: string) => {
   // Caching and critical preloads
   if (filePath.endsWith('.html')) {
     res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, must-revalidate, stale-while-revalidate=86400');
-    res.setHeader('Link', '</appicon-256.webp>; rel=preload; as=image; fetchpriority=high, <https://fonts.googleapis.com>; rel=preconnect, <https://fonts.gstatic.com>; rel=preconnect; crossorigin');
+    res.setHeader('Link', '<https://fonts.googleapis.com>; rel=preconnect, <https://fonts.gstatic.com>; rel=preconnect; crossorigin');
   } else if (filePath.endsWith('sw.js')) {
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
     res.setHeader('Service-Worker-Allowed', '/');
@@ -402,7 +402,7 @@ async function startServer() {
     // Express 4 standard SPA fallback wildcard handler
     app.get('*', (req: Request, res: Response) => {
       res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, must-revalidate, stale-while-revalidate=86400');
-      res.setHeader('Link', '</appicon-256.webp>; rel=preload; as=image; fetchpriority=high, <https://fonts.googleapis.com>; rel=preconnect, <https://fonts.gstatic.com>; rel=preconnect; crossorigin');
+      res.setHeader('Link', '<https://fonts.googleapis.com>; rel=preconnect, <https://fonts.gstatic.com>; rel=preconnect; crossorigin');
 
       const normalizedPath = req.path.toLowerCase().replace(/\/+$/, '') || '/';
       const isKnown = CANONICAL_ROUTES.has(normalizedPath);

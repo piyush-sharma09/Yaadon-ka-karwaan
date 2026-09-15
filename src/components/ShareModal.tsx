@@ -46,10 +46,10 @@ export const ShareModal: React.FC<ShareModalProps> = React.memo(({ isOpen, onClo
   const formattedShareMessage = `${SHARE_DATA.text}\n\n${SHARE_DATA.url}`;
 
   // Copy formatted message to clipboard
-  const handleCopyFormattedMessage = useCallback(() => {
+  const handleCopyMessage = useCallback(() => {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(formattedShareMessage).then(() => {
-        showToast('Copied to clipboard.');
+        showToast('Message copied to clipboard.');
       }).catch(() => {
         fallbackCopy(formattedShareMessage);
       });
@@ -57,6 +57,19 @@ export const ShareModal: React.FC<ShareModalProps> = React.memo(({ isOpen, onClo
       fallbackCopy(formattedShareMessage);
     }
   }, [formattedShareMessage, showToast]);
+
+  // Copy link to clipboard
+  const handleCopyLink = useCallback(() => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(SHARE_DATA.url).then(() => {
+        showToast('Link copied to clipboard.');
+      }).catch(() => {
+        fallbackCopy(SHARE_DATA.url);
+      });
+    } else {
+      fallbackCopy(SHARE_DATA.url);
+    }
+  }, [showToast]);
 
   const fallbackCopy = (text: string) => {
     try {
@@ -166,30 +179,47 @@ export const ShareModal: React.FC<ShareModalProps> = React.memo(({ isOpen, onClo
           </button>
         </div>
 
-        {/* Branding & Description Card */}
-        <div className="mt-4 p-5 rounded-2xl bg-gradient-to-b from-zinc-900/90 to-zinc-900/60 border border-white/10 flex flex-col items-center text-center gap-3 shadow-inner">
-          <div className="flex justify-center">
-            <Logo className="w-48 sm:w-56" />
-          </div>
+        {/* Visual Social Preview Artwork Card */}
+        <div className="mt-4 rounded-2xl border border-white/10 overflow-hidden bg-zinc-900 shadow-md">
+          <img 
+            src="/og/yaadon-ka-karwaan-og.png" 
+            alt="Yaadon Ka Karwaan Social Preview" 
+            width="1200" 
+            height="630" 
+            className="w-full h-auto aspect-[1200/630] object-cover" 
+            loading="lazy" 
+          />
+        </div>
 
-          <p className="text-xs sm:text-sm text-zinc-300 font-sans leading-relaxed max-w-sm">
-            570+ timeless Hindi songs from the 1950s–2000s. Relive golden memories through India&apos;s nostalgic retro radio.
+        {/* Branding & Description Card */}
+        <div className="mt-3 p-4 rounded-2xl bg-gradient-to-b from-zinc-900/90 to-zinc-900/60 border border-white/10 flex flex-col items-center text-center gap-2.5 shadow-inner">
+          <p className="text-xs sm:text-sm text-zinc-300 font-sans leading-relaxed max-w-sm whitespace-pre-line">
+            {SHARE_DATA.text}
           </p>
 
           <div className="px-3 py-1 rounded-full bg-black/50 border border-amber-400/30 text-amber-300 font-mono text-xs select-all">
-            https://yaadon-ka-karwaan.online
+            {SHARE_DATA.url}
           </div>
         </div>
 
-        {/* Primary Action: Copy Formatted Message */}
-        <div className="mt-4">
+        {/* Primary Actions: Copy Message & Copy Link */}
+        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <button
             type="button"
-            onClick={handleCopyFormattedMessage}
-            className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-zinc-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-[0_4px_20px_rgba(245,158,11,0.25)] hover:scale-[1.01] active:scale-[0.99] border border-amber-300/50 cursor-pointer"
+            onClick={handleCopyMessage}
+            className="py-3 px-4 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-zinc-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-[0_4px_20px_rgba(245,158,11,0.25)] hover:scale-[1.01] active:scale-[0.99] border border-amber-300/50 cursor-pointer"
           >
             <Copy className="w-4 h-4" />
-            <span>Copy Formatted Message</span>
+            <span>Copy Message</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleCopyLink}
+            className="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-amber-300 hover:text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all border border-amber-400/30 hover:border-amber-400/60 cursor-pointer active:scale-95"
+          >
+            <ExternalLink className="w-4 h-4" />
+            <span>Copy Link</span>
           </button>
         </div>
 

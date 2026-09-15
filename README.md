@@ -1,4 +1,4 @@
-# यादों का कारवां (Yaadon Ka Karwaan / YKK Music) — v9.1.0
+# यादों का कारवां (Yaadon Ka Karwaan / YKK Music) — v9.2.0
 
 > **यादें, जो दिल के करीब हैं** — A nostalgic Indian music experience inspired by vintage memories, timeless Hindi melodies, old streets, and warm evening light.
 
@@ -12,15 +12,15 @@ The application is engineered as an authentic retro radio experience with dedica
 - **Interactive Retro Radio Engine**: Authentic vintage dial tuner, amber glow, frequency display, cassette deck animations, and vinyl playback powered by the YouTube IFrame API.
 - **570+ Master Hindi Song Catalog**: Complete timeless collection across 6 decades with verified metadata (singers, composers, lyricists, films, and release years).
 - **Pure Dedicated Screen Architecture**: Real full-screen routing with browser history pushState, back/forward restoration, and zero disruptive popups.
-- **SaaS-Quality Network States**:
-  - **Offline Screen**: Dedicated retro radio "No Internet Connection" screen with "Try Again" and "Back Home" CTAs that smoothly auto-restores without page reload when connection returns.
-  - **Slow Connection Banner**: Non-blocking subtle notification that alerts users without covering player controls or interrupting playback.
+- **Reliable SaaS Connection States**:
+  - **Offline Screen**: Dedicated retro radio "NO INTERNET CONNECTION" display with "Try Again" and "Back Home" CTAs that reliably auto-restores without page reload when connection returns (zero mandatory /api/health dependency).
+  - **Conservative Slow Connection Notice**: Non-blocking subtle notification: *"Slow connection — Trying to load smoothly…"*, auto-dismissing when quality improves.
 - **Minimal FM Tuning Loader**: Zero artificial startup delays; ultra-lightweight (<1KB CSS) FM frequency sweep indicator that disappears the instant the UI is ready.
-- **Progressive Desktop Email Handling**: Visible UI presents `support@ykk.online`, supporting both primary `mailto:` and an accessible "Open Gmail" web compose fallback for desktop users.
-- **Native-First Sharing**: Immediate system-native share dialog with a retro bottom-sheet fallback (WhatsApp, Telegram, X, Instagram).
+- **Restored 1200×630 Social Preview Artwork**: Authentic approved social card at `/og/yaadon-ka-karwaan-og.png` for rich social link previews.
+- **Native-First Sharing with Fallback**: Immediate system-native share dialog with fallback preview displaying social artwork, *"Copy Message"*, and *"Copy Link"* actions.
 - **Real 404 FM Signal Lost Screen**: Authentic CRT scanlines, vintage static noise, Shinchan companion GIF, and instant tuner recovery controls.
 - **Storytelling About Screen**: Immersive journey detailing why the project exists, decade timelines, craft highlights, and creator credits.
-- **Progressive Web App (PWA)**: Standalone portrait-primary mobile experience with offline resilience, branded fallback page, and instant service worker updates.
+- **Progressive Web App (PWA)**: Standalone portrait-primary mobile experience with offline resilience and `ykk-static-v9.2` service worker caching.
 
 ---
 

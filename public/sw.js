@@ -1,5 +1,5 @@
 // Service Worker for Yaadon Ka Karwaan PWA
-const CACHE_NAME = 'ykk-static-v9.1';
+const CACHE_NAME = 'ykk-static-v9.2';
 
 // Core shell assets pre-cached on install (strictly static UI shell, icons, manifest)
 const STATIC_ASSETS = [

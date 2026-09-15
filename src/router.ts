@@ -191,7 +191,7 @@ export function updateRouteSeo(route: RouteType): void {
   if (ogType) ogType.setAttribute('content', 'website');
 
   const ogImage = document.querySelector('meta[property="og:image"]');
-  if (ogImage) ogImage.setAttribute('content', 'https://yaadon-ka-karwaan.online/weblogo.png');
+  if (ogImage) ogImage.setAttribute('content', 'https://yaadon-ka-karwaan.online/og/yaadon-ka-karwaan-og.png');
 
   // Twitter Card Tags
   const twitterCard = document.querySelector('meta[name="twitter:card"]');
@@ -207,7 +207,7 @@ export function updateRouteSeo(route: RouteType): void {
   if (twitterUrl) twitterUrl.setAttribute('content', canonicalUrl);
 
   const twitterImage = document.querySelector('meta[name="twitter:image"]');
-  if (twitterImage) twitterImage.setAttribute('content', 'https://yaadon-ka-karwaan.online/weblogo.png');
+  if (twitterImage) twitterImage.setAttribute('content', 'https://yaadon-ka-karwaan.online/og/yaadon-ka-karwaan-og.png');
 }
 
 /**

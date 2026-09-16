@@ -250,7 +250,38 @@ function generateSitemapContent(_origin: string, lastmod: string): string {
         title: 'Legal, Privacy & DMCA — Yaadon Ka Karwaan',
       },
     },
-    // 5. Canonical Featured Artist Screens (/artist/<slug>)
+    // 5. Canonical Search Discovery Hubs
+    {
+      loc: `${canonicalOrigin}/purane-hindi-gane`,
+      lastmod,
+      changefreq: 'weekly' as const,
+      priority: '0.85',
+      image: {
+        loc: `${canonicalOrigin}/weblogo.png`,
+        title: 'Purane Hindi Gane (पुराने हिंदी गाने) — Golden Era Bollywood Classics',
+      },
+    },
+    {
+      loc: `${canonicalOrigin}/evergreen-hindi-songs`,
+      lastmod,
+      changefreq: 'weekly' as const,
+      priority: '0.85',
+      image: {
+        loc: `${canonicalOrigin}/weblogo.png`,
+        title: 'Evergreen Hindi Songs (सदाबहार गाने) — Timeless Bollywood Melodies',
+      },
+    },
+    {
+      loc: `${canonicalOrigin}/classic-hindi-duets`,
+      lastmod,
+      changefreq: 'weekly' as const,
+      priority: '0.85',
+      image: {
+        loc: `${canonicalOrigin}/weblogo.png`,
+        title: 'Classic Hindi Duets (क्लासिक युगल गीत) — Romantic & Playful Vintage Pairings',
+      },
+    },
+    // 6. Canonical Featured Artist Screens (/artist/<slug>)
     ...getFeaturedArtists().map((artist) => ({
       loc: `${canonicalOrigin}/artist/${artist.slug}`,
       lastmod,
@@ -412,7 +443,7 @@ export default defineConfig(() => {
       modulePreload: {
         polyfill: false,
         resolveDependencies: (filename, deps) => {
-          return deps.filter((dep) => !dep.includes('catalog') && !dep.includes('ArtistScreen') && !dep.includes('SongScreen'));
+          return deps.filter((dep) => !dep.includes('catalog') && !dep.includes('ArtistScreen') && !dep.includes('SongScreen') && !dep.includes('DiscoveryHubScreen'));
         },
       },
     },

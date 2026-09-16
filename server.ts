@@ -18,10 +18,12 @@ import {
   getFeaturedArtists,
   getLandmarkSongs,
   getSongSlug,
+  VALID_HUBS,
 } from './src/data/catalogDirectory';
 
 const app = express();
-const PORT = 3000;
+const rawPort = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
+const PORT = Number.isFinite(rawPort) && rawPort > 0 ? rawPort : 3000;
 const isProduction = process.env.NODE_ENV === 'production' || (typeof __filename !== 'undefined' && __filename.includes('dist'));
 
 export const CANONICAL_ROUTES = new Set([
@@ -45,6 +47,7 @@ export const CANONICAL_ROUTES = new Set([
   '/menu-support',
   '/menu-about',
   '/menu-legal',
+  ...VALID_HUBS.map((h) => `/${h}`),
   ...getFeaturedArtists().map((a) => `/artist/${a.slug}`),
   ...getLandmarkSongs().map((s) => `/song/${getSongSlug(s)}`),
 ]);

@@ -9,6 +9,7 @@ export type RouteType =
   | { type: 'era-queue'; era: Era }
   | { type: 'artist'; slug: string }
   | { type: 'song'; slug: string }
+  | { type: 'hub'; slug: 'purane-hindi-gane' | 'evergreen-hindi-songs' | 'classic-hindi-duets' }
   | { type: 'menu' }
   | { type: 'menu-favorites' }
   | { type: 'menu-theme' }
@@ -68,6 +69,18 @@ export function parseRoute(pathname: string): RouteType {
     }
   }
 
+  // Discovery Hub Screens: /purane-hindi-gane, /evergreen-hindi-songs, /classic-hindi-duets
+  if (
+    cleanPath === '/purane-hindi-gane' ||
+    cleanPath === '/evergreen-hindi-songs' ||
+    cleanPath === '/classic-hindi-duets'
+  ) {
+    return {
+      type: 'hub',
+      slug: cleanPath.slice(1) as 'purane-hindi-gane' | 'evergreen-hindi-songs' | 'classic-hindi-duets',
+    };
+  }
+
   // Menu Screens
   if (cleanPath === '/menu') {
     return { type: 'menu' };
@@ -104,6 +117,14 @@ export function getRouteTitle(route: RouteType): string {
       return `${formatSlugToName(route.slug)} Retro Hindi Songs & Classics | Yaadon Ka Karwaan (YKK Music)`;
     case 'song':
       return `${formatSlugToName(route.slug)} | Classic Hindi Song — Yaadon Ka Karwaan (YKK Music)`;
+    case 'hub': {
+      const hubTitles: Record<string, string> = {
+        'purane-hindi-gane': 'Purane Hindi Gane (पुराने हिंदी गाने) — Golden Era Bollywood Classics | Yaadon Ka Karwaan (YKK Music)',
+        'evergreen-hindi-songs': 'Evergreen Hindi Songs (सदाबहार गाने) — Timeless Bollywood Melodies Across 6 Decades | Yaadon Ka Karwaan (YKK Music)',
+        'classic-hindi-duets': 'Classic Hindi Duets (क्लासिक युगल गीत) — Legendary Bollywood Pairings | Yaadon Ka Karwaan (YKK Music)',
+      };
+      return hubTitles[route.slug] || 'Classic Hindi Songs Discovery Hub | Yaadon Ka Karwaan';
+    }
     case 'menu':
       return 'Yaadon Ka Karwaan | Menu';
     case 'menu-favorites':
@@ -134,6 +155,8 @@ export function getCanonicalUrl(route: RouteType): string {
       return `${base}/artist/${route.slug}`;
     case 'song':
       return `${base}/song/${route.slug}`;
+    case 'hub':
+      return `${base}/${route.slug}`;
     case 'menu':
       return `${base}/menu`;
     case 'menu-favorites':
@@ -163,6 +186,14 @@ export function getRouteDescription(route: RouteType): string {
       return `Listen to timeless classic Hindi songs by ${formatSlugToName(route.slug)} across golden Bollywood eras on Yaadon Ka Karwaan (यादों का कारवाँ / YKK Music) retro radio player.`;
     case 'song':
       return `Listen to ${formatSlugToName(route.slug)} and nostalgic Hindi film classics on Yaadon Ka Karwaan (यादों का कारवाँ / YKK Music) retro radio player.`;
+    case 'hub': {
+      const hubDescs: Record<string, string> = {
+        'purane-hindi-gane': 'Listen to timeless purane Hindi gane (पुराने गाने) from the 1950s, 1960s, and 1970s golden age of Indian cinema. Stream vintage Bollywood classics by Rafi, Lata, Kishore, and Mukesh on Yaadon Ka Karwaan retro radio.',
+        'evergreen-hindi-songs': 'Discover evergreen Hindi songs (सदाबहार नगमे) spanning 1950s to 2000s. Stream unforgettable Bollywood melodies by legendary playback singers on Yaadon Ka Karwaan retro radio player.',
+        'classic-hindi-duets': 'Celebrate the most romantic and iconic classic Hindi duets (युगल गीत) in Bollywood history. Stream timeless duets by Rafi & Lata, Kishore & Asha, and Mukesh & Lata on Yaadon Ka Karwaan retro radio.',
+      };
+      return hubDescs[route.slug] || 'Explore curated retro Hindi songs and golden era Indian cinema classics on Yaadon Ka Karwaan.';
+    }
     case 'menu':
       return 'Navigation and destinations for Yaadon Ka Karwaan — themes, favorites, timeline, support, and radio settings.';
     case 'menu-favorites':
@@ -419,6 +450,50 @@ export function updateRouteSeo(route: RouteType): void {
           'name': songName,
           'url': canonicalUrl,
           'genre': ['Retro Bollywood', 'Hindi Film Music'],
+          'inLanguage': ['hi', 'en'],
+        },
+      ],
+    });
+  } else if (route.type === 'hub') {
+    const hubNames: Record<string, string> = {
+      'purane-hindi-gane': 'Purane Hindi Gane (पुराने हिंदी गाने)',
+      'evergreen-hindi-songs': 'Evergreen Hindi Songs (सदाबहार गाने)',
+      'classic-hindi-duets': 'Classic Hindi Duets (क्लासिक युगल गीत)',
+    };
+    const hubName = hubNames[route.slug] || 'Discovery Hub';
+    injectJsonLd('route-breadcrumb-schema', {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${canonicalUrl}#breadcrumb`,
+          'itemListElement': [
+            {
+              '@type': 'ListItem',
+              'position': 1,
+              'name': 'Home',
+              'item': 'https://yaadon-ka-karwaan.online/',
+            },
+            {
+              '@type': 'ListItem',
+              'position': 2,
+              'name': 'Discoveries',
+              'item': 'https://yaadon-ka-karwaan.online/menu',
+            },
+            {
+              '@type': 'ListItem',
+              'position': 3,
+              'name': hubName,
+              'item': canonicalUrl,
+            },
+          ],
+        },
+        {
+          '@type': 'CollectionPage',
+          '@id': `${canonicalUrl}#collection`,
+          'name': title,
+          'url': canonicalUrl,
+          'description': description,
           'inLanguage': ['hi', 'en'],
         },
       ],

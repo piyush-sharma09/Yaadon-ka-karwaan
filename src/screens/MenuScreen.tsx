@@ -376,6 +376,52 @@ export const MenuScreen: React.FC<MenuScreenProps> = React.memo(({
               ))}
             </div>
           </div>
+
+          {/* 11. CURATED MUSIC DISCOVERIES */}
+          <div className="p-4 rounded-2xl bg-zinc-900/60 border border-white/10 flex flex-col gap-3 shadow-md mt-1">
+            <div className="flex items-center justify-between">
+              <span className="text-xs sm:text-sm font-bold text-amber-200 font-serif flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                Curated Music Discoveries
+              </span>
+              <span className="text-[10px] text-amber-400/80 font-mono">Special Collections</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <a
+                href="/purane-hindi-gane"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/purane-hindi-gane');
+                }}
+                className="p-3 rounded-xl bg-white/5 hover:bg-amber-500/10 border border-white/10 hover:border-amber-400/40 text-left transition-all"
+              >
+                <span className="text-xs font-bold text-amber-200 block font-serif">Purane Hindi Gane</span>
+                <span className="text-[10px] text-zinc-400 block mt-0.5">1950s–1970s Golden Dawn Classics</span>
+              </a>
+              <a
+                href="/evergreen-hindi-songs"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/evergreen-hindi-songs');
+                }}
+                className="p-3 rounded-xl bg-white/5 hover:bg-amber-500/10 border border-white/10 hover:border-amber-400/40 text-left transition-all"
+              >
+                <span className="text-xs font-bold text-amber-200 block font-serif">Evergreen Hindi Songs</span>
+                <span className="text-[10px] text-zinc-400 block mt-0.5">Timeless Cross-Decade Melodies</span>
+              </a>
+              <a
+                href="/classic-hindi-duets"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/classic-hindi-duets');
+                }}
+                className="p-3 rounded-xl bg-white/5 hover:bg-amber-500/10 border border-white/10 hover:border-amber-400/40 text-left transition-all"
+              >
+                <span className="text-xs font-bold text-amber-200 block font-serif">Classic Hindi Duets</span>
+                <span className="text-[10px] text-zinc-400 block mt-0.5">Iconic Vocal Chemistry & Pairings</span>
+              </a>
+            </div>
+          </div>
         </div>
 
         {/* Bottom Legal Footer Links */}

@@ -2,6 +2,7 @@ import React, { useEffect, useState, useCallback, Suspense } from 'react';
 import { BackgroundLayer } from './components/BackgroundLayer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { EraSeoSection } from './components/EraSeoSection';
 import { NotFoundView } from './components/NotFoundView';
 import { Player } from './components/Player';
 import { NetworkSnackbar } from './components/NetworkSnackbar';
@@ -301,9 +302,18 @@ const RadioApp: React.FC<RadioAppProps> = React.memo(({ route }) => {
           />
 
           {/* MAIN HERO SECTION (Radio home & era landing experience) */}
-          <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-3 sm:px-4 pt-14 sm:pt-16 pb-24 sm:pb-32 min-h-[calc(100vh-120px)] min-h-[calc(100dvh-120px)]">
+          <main className={`relative z-10 flex-1 flex flex-col items-center justify-center px-3 sm:px-4 pt-14 sm:pt-16 pb-24 sm:pb-32 ${
+            route.type === 'era-landing' 
+              ? 'min-h-[100vh] min-h-[100dvh]' 
+              : 'min-h-[calc(100vh-120px)] min-h-[calc(100dvh-120px)]'
+          }`}>
             <Hero era={route.type === 'era-landing' ? route.era : null} />
           </main>
+
+          {/* COMPACT SEMANTIC SEO CONTENT SECTION (Only for era landing routes, cleanly below the radio stage) */}
+          {route.type === 'era-landing' && (
+            <EraSeoSection era={route.era} />
+          )}
 
           {/* FLOATING PLAYER DECK */}
           <Player 

@@ -94,7 +94,8 @@ export const BackgroundLayer: React.FC = React.memo(() => {
         <img
           key={activeTheme.id}
           src={activeTheme.portraitWebpMobile || activeTheme.portraitWebp || activeTheme.portraitBg}
-          alt={activeTheme.name}
+          alt=""
+          aria-hidden="true"
           width={540}
           height={960}
           draggable={false}

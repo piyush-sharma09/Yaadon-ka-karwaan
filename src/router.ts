@@ -7,6 +7,8 @@ export type RouteType =
   | { type: 'home' }
   | { type: 'era-landing'; era: Era }
   | { type: 'era-queue'; era: Era }
+  | { type: 'artist'; slug: string }
+  | { type: 'song'; slug: string }
   | { type: 'menu' }
   | { type: 'menu-favorites' }
   | { type: 'menu-theme' }
@@ -16,6 +18,14 @@ export type RouteType =
   | { type: '404' };
 
 export const HOMEPAGE_TITLE = 'Yaadon Ka Karwaan | Vintage Hindi Songs & Retro Radio — यादों का कारवाँ (YKK Music)';
+
+export function formatSlugToName(slug: string): string {
+  return slug
+    .split('-')
+    .filter(Boolean)
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
 
 export function parseRoute(pathname: string): RouteType {
   // Normalize pathname: remove trailing slash unless root, convert to lowercase
@@ -39,6 +49,22 @@ export function parseRoute(pathname: string): RouteType {
   for (const era of VALID_ERAS) {
     if (cleanPath === `/${era}`) {
       return { type: 'era-queue', era };
+    }
+  }
+
+  // Artist Screens: /artist/:slug
+  if (cleanPath.startsWith('/artist/')) {
+    const slug = cleanPath.slice('/artist/'.length).trim();
+    if (slug && /^[a-z0-9-]+$/.test(slug)) {
+      return { type: 'artist', slug };
+    }
+  }
+
+  // Song Screens: /song/:slug
+  if (cleanPath.startsWith('/song/')) {
+    const slug = cleanPath.slice('/song/'.length).trim();
+    if (slug && /^[a-z0-9-]+$/.test(slug)) {
+      return { type: 'song', slug };
     }
   }
 
@@ -74,6 +100,10 @@ export function getRouteTitle(route: RouteType): string {
       return ERA_SEO_CONFIG[route.era]?.landing.title || `Yaadon Ka Karwaan | ${route.era} Era`;
     case 'era-queue':
       return ERA_SEO_CONFIG[route.era]?.queue.title || `Yaadon Ka Karwaan | ${route.era} Queue`;
+    case 'artist':
+      return `${formatSlugToName(route.slug)} Retro Hindi Songs & Classics | Yaadon Ka Karwaan (YKK Music)`;
+    case 'song':
+      return `${formatSlugToName(route.slug)} | Classic Hindi Song — Yaadon Ka Karwaan (YKK Music)`;
     case 'menu':
       return 'Yaadon Ka Karwaan | Menu';
     case 'menu-favorites':
@@ -100,6 +130,10 @@ export function getCanonicalUrl(route: RouteType): string {
       return `${base}/${route.era}era`;
     case 'era-queue':
       return `${base}/${route.era}`;
+    case 'artist':
+      return `${base}/artist/${route.slug}`;
+    case 'song':
+      return `${base}/song/${route.slug}`;
     case 'menu':
       return `${base}/menu`;
     case 'menu-favorites':
@@ -125,6 +159,10 @@ export function getRouteDescription(route: RouteType): string {
       return ERA_SEO_CONFIG[route.era]?.landing.description || `Experience the ${route.era} golden era of retro Bollywood radio on Yaadon Ka Karwaan.`;
     case 'era-queue':
       return ERA_SEO_CONFIG[route.era]?.queue.description || `Browse, search, and queue timeless Hindi classics from the ${route.era} on Yaadon Ka Karwaan retro radio.`;
+    case 'artist':
+      return `Listen to timeless classic Hindi songs by ${formatSlugToName(route.slug)} across golden Bollywood eras on Yaadon Ka Karwaan (यादों का कारवाँ / YKK Music) retro radio player.`;
+    case 'song':
+      return `Listen to ${formatSlugToName(route.slug)} and nostalgic Hindi film classics on Yaadon Ka Karwaan (यादों का कारवाँ / YKK Music) retro radio player.`;
     case 'menu':
       return 'Navigation and destinations for Yaadon Ka Karwaan — themes, favorites, timeline, support, and radio settings.';
     case 'menu-favorites':
@@ -142,7 +180,7 @@ export function getRouteDescription(route: RouteType): string {
   }
 }
 
-function setMetaTag(attrName: 'name' | 'property', attrValue: string, content: string): void {
+export function setMetaTag(attrName: 'name' | 'property', attrValue: string, content: string): void {
   let el = document.querySelector(`meta[${attrName}="${attrValue}"]`) as HTMLMetaElement | null;
   if (!el) {
     el = document.createElement('meta');
@@ -167,21 +205,34 @@ export function updateRouteSeo(route: RouteType): void {
   // 1. Document title
   document.title = title;
 
-  // 2. Canonical link tag (ensure single canonical element)
-  let canonicalEl = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-  if (!canonicalEl) {
-    canonicalEl = document.createElement('link');
-    canonicalEl.rel = 'canonical';
-    document.head.appendChild(canonicalEl);
-  }
-  canonicalEl.id = 'canonical-url';
-  canonicalEl.href = canonicalUrl;
+  // 2. Robots and Canonical management
+  if (route.type === '404') {
+    setMetaTag('name', 'robots', 'noindex, nofollow');
+    setMetaTag('name', 'googlebot', 'noindex, nofollow');
+    const existingCanonicals = document.querySelectorAll('link[rel="canonical"]');
+    existingCanonicals.forEach((el) => el.remove());
+  } else {
+    if (route.type !== 'artist' && route.type !== 'song') {
+      setMetaTag('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+      setMetaTag('name', 'googlebot', 'index, follow');
+    }
 
-  // Clean up any duplicate canonical links in DOM
-  const allCanonicals = document.querySelectorAll('link[rel="canonical"]');
-  if (allCanonicals.length > 1) {
-    for (let i = 1; i < allCanonicals.length; i++) {
-      allCanonicals[i].remove();
+    // Canonical link tag (ensure single canonical element)
+    let canonicalEl = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link');
+      canonicalEl.rel = 'canonical';
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.id = 'canonical-url';
+    canonicalEl.href = canonicalUrl;
+
+    // Clean up any duplicate canonical links in DOM
+    const allCanonicals = document.querySelectorAll('link[rel="canonical"]');
+    if (allCanonicals.length > 1) {
+      for (let i = 1; i < allCanonicals.length; i++) {
+        allCanonicals[i].remove();
+      }
     }
   }
 
@@ -293,13 +344,92 @@ export function updateRouteSeo(route: RouteType): void {
         },
       ],
     });
+  } else if (route.type === 'artist') {
+    const artistName = formatSlugToName(route.slug);
+    injectJsonLd('route-breadcrumb-schema', {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${canonicalUrl}#breadcrumb`,
+          'itemListElement': [
+            {
+              '@type': 'ListItem',
+              'position': 1,
+              'name': 'Home',
+              'item': 'https://yaadon-ka-karwaan.online/',
+            },
+            {
+              '@type': 'ListItem',
+              'position': 2,
+              'name': 'Artists',
+              'item': 'https://yaadon-ka-karwaan.online/menu',
+            },
+            {
+              '@type': 'ListItem',
+              'position': 3,
+              'name': artistName,
+              'item': canonicalUrl,
+            },
+          ],
+        },
+        {
+          '@type': 'MusicGroup',
+          '@id': `${canonicalUrl}#artist`,
+          'name': artistName,
+          'url': canonicalUrl,
+          'description': `Timeless Hindi film classics and playback recordings by ${artistName} on Yaadon Ka Karwaan retro radio.`,
+          'genre': ['Retro Bollywood', 'Hindi Film Music', 'Vintage Indian Cinema'],
+          'inLanguage': ['hi', 'en'],
+        },
+      ],
+    });
+  } else if (route.type === 'song') {
+    const songName = formatSlugToName(route.slug);
+    injectJsonLd('route-breadcrumb-schema', {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${canonicalUrl}#breadcrumb`,
+          'itemListElement': [
+            {
+              '@type': 'ListItem',
+              'position': 1,
+              'name': 'Home',
+              'item': 'https://yaadon-ka-karwaan.online/',
+            },
+            {
+              '@type': 'ListItem',
+              'position': 2,
+              'name': 'Vintage Hindi Songs',
+              'item': 'https://yaadon-ka-karwaan.online/1950sera',
+            },
+            {
+              '@type': 'ListItem',
+              'position': 3,
+              'name': songName,
+              'item': canonicalUrl,
+            },
+          ],
+        },
+        {
+          '@type': 'MusicRecording',
+          '@id': `${canonicalUrl}#recording`,
+          'name': songName,
+          'url': canonicalUrl,
+          'genre': ['Retro Bollywood', 'Hindi Film Music'],
+          'inLanguage': ['hi', 'en'],
+        },
+      ],
+    });
   } else {
     const existing = document.getElementById('route-breadcrumb-schema');
     if (existing) existing.remove();
   }
 }
 
-function injectJsonLd(id: string, data: object): void {
+export function injectJsonLd(id: string, data: object): void {
   let scriptEl = document.getElementById(id) as HTMLScriptElement | null;
   if (!scriptEl) {
     scriptEl = document.createElement('script');

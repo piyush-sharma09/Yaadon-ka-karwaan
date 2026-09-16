@@ -20,7 +20,7 @@ export const Logo: React.FC<LogoProps> = React.memo(({
     >
       <img
         src={src}
-        alt="यादों का कारवाँ"
+        alt="Yaadon Ka Karwaan | यादों का कारवाँ — Retro Bollywood Radio Logo"
         width={1536}
         height={1024}
         referrerPolicy="no-referrer"

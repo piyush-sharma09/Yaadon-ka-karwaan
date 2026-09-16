@@ -495,7 +495,7 @@ export const Player: React.FC<PlayerProps> = React.memo(({
               {artworkSrc ? (
                 <img
                   src={artworkSrc}
-                  alt={currentTrack?.title || 'Track artwork'}
+                  alt={currentTrack?.title ? `${currentTrack.title} by ${currentTrack.artist || 'Classic Artist'} — Album Artwork` : 'Vinyl record spinning retro Hindi track'}
                   width={48}
                   height={48}
                   loading="lazy"

@@ -117,7 +117,7 @@ export const ThemeScreen: React.FC<ThemeScreenProps> = React.memo(({ onBack }) =
                 <div className="relative h-44 sm:h-52 w-full overflow-hidden bg-zinc-950">
                   <img
                     src={theme.landscapeWebpMobile || theme.landscapeWebp || theme.landscapeBg || theme.portraitBg}
-                    alt={theme.name}
+                    alt={`${theme.name} (${theme.hindiName}) — Nostalgic Radio Ambiance Artwork`}
                     width={1080}
                     height={608}
                     loading="lazy"

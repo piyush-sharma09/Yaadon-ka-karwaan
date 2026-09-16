@@ -183,7 +183,7 @@ export const ShareModal: React.FC<ShareModalProps> = React.memo(({ isOpen, onClo
         <div className="mt-4 rounded-2xl border border-white/10 overflow-hidden bg-zinc-900 shadow-md">
           <img 
             src="/og/yaadon-ka-karwaan-og.png" 
-            alt="Yaadon Ka Karwaan Social Preview" 
+            alt="Yaadon Ka Karwaan (यादों का कारवाँ) — Retro Bollywood Radio Social Preview Artwork" 
             width="1200" 
             height="630" 
             className="w-full h-auto aspect-[1200/630] object-cover" 

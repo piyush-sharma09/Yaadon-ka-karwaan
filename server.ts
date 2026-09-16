@@ -12,6 +12,13 @@ import {
   getCanonicalUrl, 
   VALID_ERAS 
 } from './src/router';
+import {
+  getArtistBySlug,
+  getSongBySlug,
+  getFeaturedArtists,
+  getLandmarkSongs,
+  getSongSlug,
+} from './src/data/catalogDirectory';
 
 const app = express();
 const PORT = 3000;
@@ -38,6 +45,8 @@ export const CANONICAL_ROUTES = new Set([
   '/menu-support',
   '/menu-about',
   '/menu-legal',
+  ...getFeaturedArtists().map((a) => `/artist/${a.slug}`),
+  ...getLandmarkSongs().map((s) => `/song/${getSongSlug(s)}`),
 ]);
 
 // Trust reverse proxy (Cloud Run, Nginx, Caddy, Load Balancers)
@@ -414,15 +423,32 @@ async function startServer() {
 
       const normalizedPath = req.path.toLowerCase().replace(/\/+$/, '') || '/';
       const parsedRoute = parseRoute(normalizedPath);
-      const isKnown = CANONICAL_ROUTES.has(normalizedPath) && parsedRoute.type !== '404';
+      const artistData = parsedRoute.type === 'artist' ? getArtistBySlug(parsedRoute.slug) : null;
+      const songData = parsedRoute.type === 'song' ? getSongBySlug(parsedRoute.slug) : null;
+      const isKnown = (CANONICAL_ROUTES.has(normalizedPath) || artistData !== null || songData !== null) && parsedRoute.type !== '404';
       const indexPath = path.join(distPath, 'index.html');
       if (fs.existsSync(indexPath)) {
         let html = fs.readFileSync(indexPath, 'utf-8');
         if (isKnown) {
-          res.setHeader('X-Robots-Tag', 'index, follow');
+          const isIndexable = CANONICAL_ROUTES.has(normalizedPath);
+          if (isIndexable) {
+            res.setHeader('X-Robots-Tag', 'index, follow');
+          } else {
+            res.setHeader('X-Robots-Tag', 'noindex, follow');
+            html = html.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i, '<meta name="robots" content="noindex, follow" />');
+            html = html.replace(/<meta\s+name="googlebot"\s+content="[^"]*"\s*\/?>/i, '<meta name="googlebot" content="noindex, follow" />');
+          }
           const canonicalUrl = getCanonicalUrl(parsedRoute);
-          const routeTitle = getRouteTitle(parsedRoute);
-          const routeDesc = getRouteDescription(parsedRoute);
+          let routeTitle = getRouteTitle(parsedRoute);
+          let routeDesc = getRouteDescription(parsedRoute);
+
+          if (artistData) {
+            routeTitle = `${artistData.name} Retro Hindi Songs & Classics | Yaadon Ka Karwaan (YKK Music)`;
+            routeDesc = `Listen to ${artistData.tracks.length} timeless classic Hindi songs by ${artistData.name} across ${artistData.eras.join(', ')} on Yaadon Ka Karwaan retro radio.`;
+          } else if (songData) {
+            routeTitle = `${songData.title} (${songData.year || songData.era || 'Classic'}) - ${songData.artist} | Yaadon Ka Karwaan (YKK Music)`;
+            routeDesc = `Listen to ${songData.title} by ${songData.artist} from the film ${songData.album} (${songData.year || songData.era}) on Yaadon Ka Karwaan retro radio player.`;
+          }
 
           // Remove duplicate or conflicting canonical tags and inject single resolved HTTPS canonical
           html = html.replace(/<link rel="canonical"[^>]*\/?>/gi, '');
@@ -446,7 +472,8 @@ async function startServer() {
           // Return proper 404 HTTP status code & noindex header for unknown routes in SPA
           res.setHeader('X-Robots-Tag', 'noindex, nofollow');
           html = html.replace(/<link rel="canonical"[^>]*\/?>/gi, '');
-          html = html.replace('</head>', '  <meta name="robots" content="noindex, nofollow" />\n  </head>');
+          html = html.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i, '<meta name="robots" content="noindex, nofollow" />');
+          html = html.replace(/<meta\s+name="googlebot"\s+content="[^"]*"\s*\/?>/i, '<meta name="googlebot" content="noindex, nofollow" />');
           res.setHeader('Content-Type', 'text/html; charset=utf-8');
           res.status(404).send(html);
         }

@@ -35,6 +35,8 @@ const SupportScreen = lazyWithRetry(() => import('./screens/SupportScreen'), 'Su
 const AboutScreen = lazyWithRetry(() => import('./screens/AboutScreen'), 'AboutScreen');
 const LegalScreen = lazyWithRetry(() => import('./screens/LegalScreen'), 'LegalScreen');
 const MenuScreen = lazyWithRetry(() => import('./screens/MenuScreen'), 'MenuScreen');
+const ArtistScreen = lazyWithRetry(() => import('./screens/ArtistScreen'), 'ArtistScreen');
+const SongScreen = lazyWithRetry(() => import('./screens/SongScreen'), 'SongScreen');
 const ShareModal = lazyWithRetry(() => import('./components/ShareModal'), 'ShareModal');
 
 // Bulletproof, multi-layered visually hidden YouTube audio engine host.
@@ -356,6 +358,14 @@ const RadioApp: React.FC<RadioAppProps> = React.memo(({ route }) => {
                 onToggleFullScreen={handleToggleFullScreen}
                 onBack={() => navigate('/')} 
               />
+            )}
+
+            {route.type === 'artist' && (
+              <ArtistScreen slug={route.slug} onBack={() => navigate('/menu')} />
+            )}
+
+            {route.type === 'song' && (
+              <SongScreen slug={route.slug} onBack={() => navigate('/')} />
             )}
           </Suspense>
         </div>

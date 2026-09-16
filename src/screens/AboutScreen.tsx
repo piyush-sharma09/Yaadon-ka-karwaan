@@ -279,9 +279,27 @@ export const AboutScreen: React.FC<AboutScreenProps> = React.memo(({ onBack, onO
                   </p>
                 </div>
                 <div className="flex items-center justify-between border-t border-white/5 pt-2 gap-2">
-                  <p className="text-[11px] text-amber-300/70 italic truncate">
-                    {era.icons}
-                  </p>
+                  <div className="flex flex-wrap items-center gap-x-1 text-[11px] text-amber-300/80 italic">
+                    {era.icons.split(',').map((name, idx, arr) => {
+                      const cleanName = name.trim();
+                      const slug = cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+                      return (
+                        <span key={cleanName} className="inline-flex items-center">
+                          <a
+                            href={`/artist/${slug}`}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              navigate(`/artist/${slug}`);
+                            }}
+                            className="hover:text-amber-200 hover:underline transition-colors"
+                          >
+                            {cleanName}
+                          </a>
+                          {idx < arr.length - 1 && <span className="text-zinc-500 mr-0.5">,</span>}
+                        </span>
+                      );
+                    })}
+                  </div>
                   <a
                     href={`/${era.decade}era`}
                     onClick={(e) => {

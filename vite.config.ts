@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig, Plugin} from 'vite';
+import { getFeaturedArtists, getLandmarkSongs, getSongSlug } from './src/data/catalogDirectory';
 
 /**
  * Derives accurate lastmod dynamically from the newest music catalog modification date,
@@ -249,6 +250,28 @@ function generateSitemapContent(_origin: string, lastmod: string): string {
         title: 'Legal, Privacy & DMCA — Yaadon Ka Karwaan',
       },
     },
+    // 5. Canonical Featured Artist Screens (/artist/<slug>)
+    ...getFeaturedArtists().map((artist) => ({
+      loc: `${canonicalOrigin}/artist/${artist.slug}`,
+      lastmod,
+      changefreq: 'weekly' as const,
+      priority: '0.7',
+      image: {
+        loc: `${canonicalOrigin}/weblogo.png`,
+        title: `${artist.name} Retro Hindi Songs & Classics — Yaadon Ka Karwaan`,
+      },
+    })),
+    // 6. Canonical Landmark Song Screens (/song/<slug>)
+    ...getLandmarkSongs().map((song) => ({
+      loc: `${canonicalOrigin}/song/${getSongSlug(song)}`,
+      lastmod,
+      changefreq: 'monthly' as const,
+      priority: '0.6',
+      image: {
+        loc: `${canonicalOrigin}/weblogo.png`,
+        title: `${song.title} (${song.year || song.era}) by ${song.artist} — Yaadon Ka Karwaan`,
+      },
+    })),
   ];
 
   const xmlEntries = urls.map((u) => {
@@ -389,7 +412,7 @@ export default defineConfig(() => {
       modulePreload: {
         polyfill: false,
         resolveDependencies: (filename, deps) => {
-          return deps.filter((dep) => !dep.includes('catalog'));
+          return deps.filter((dep) => !dep.includes('catalog') && !dep.includes('ArtistScreen') && !dep.includes('SongScreen'));
         },
       },
     },

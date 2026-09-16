@@ -338,6 +338,44 @@ export const MenuScreen: React.FC<MenuScreenProps> = React.memo(({
             <span className="font-medium font-serif text-sm">YouTube Music Companion</span>
             <ExternalLink className="w-4 h-4 ml-auto opacity-50 group-hover:opacity-100" />
           </button>
+
+          {/* 10. FEATURED LEGENDARY ARTISTS NAVIGATION GRID */}
+          <div className="p-4 rounded-2xl bg-zinc-900/60 border border-white/10 flex flex-col gap-3 shadow-md mt-1">
+            <div className="flex items-center justify-between">
+              <span className="text-xs sm:text-sm font-bold text-amber-200 font-serif">
+                Legendary Playback Artists
+              </span>
+              <span className="text-[10px] text-zinc-400 font-mono">Catalog Archive</span>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+              {[
+                { name: 'Lata Mangeshkar', slug: 'lata-mangeshkar' },
+                { name: 'Kishore Kumar', slug: 'kishore-kumar' },
+                { name: 'Mohammed Rafi', slug: 'mohammed-rafi' },
+                { name: 'Asha Bhosle', slug: 'asha-bhosle' },
+                { name: 'Alka Yagnik', slug: 'alka-yagnik' },
+                { name: 'Kumar Sanu', slug: 'kumar-sanu' },
+                { name: 'Udit Narayan', slug: 'udit-narayan' },
+                { name: 'Mukesh', slug: 'mukesh' },
+                { name: 'Sonu Nigam', slug: 'sonu-nigam' },
+                { name: 'KK', slug: 'kk' },
+                { name: 'Shaan', slug: 'shaan' },
+                { name: 'Shreya Ghoshal', slug: 'shreya-ghoshal' },
+              ].map((artist) => (
+                <a
+                  key={artist.slug}
+                  href={`/artist/${artist.slug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate(`/artist/${artist.slug}`);
+                  }}
+                  className="p-2 rounded-xl bg-black/40 hover:bg-amber-500/15 border border-white/5 hover:border-amber-400/40 text-zinc-300 hover:text-amber-200 transition-colors truncate text-left"
+                >
+                  {artist.name}
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* Bottom Legal Footer Links */}

@@ -99,7 +99,7 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({
           <div className="mt-4 w-full max-w-[280px] sm:max-w-[320px] aspect-[16/9] rounded-2xl overflow-hidden border border-amber-500/30 shadow-lg bg-black/60 mx-auto flex items-center justify-center relative">
             <img
               src="/404/shinchain.gif"
-              alt="Shinchan lost frequency animation"
+              alt="404 FM Lost Frequency Indicator"
               width={480}
               height={270}
               loading="lazy"

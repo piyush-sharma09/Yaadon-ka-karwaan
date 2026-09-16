@@ -137,9 +137,13 @@ export const MenuScreen: React.FC<MenuScreenProps> = React.memo(({
           </button>
 
           {/* 2. FAVORITES TRACKLIST */}
-          <button
-            onClick={() => navigate('/menu-favorites')}
-            className="w-full text-left p-4 rounded-2xl bg-zinc-900/80 hover:bg-zinc-850 border border-white/10 hover:border-amber-400/40 text-white transition-all duration-200 group active:scale-98 cursor-pointer shadow-md"
+          <a
+            href="/menu-favorites"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/menu-favorites');
+            }}
+            className="w-full text-left p-4 rounded-2xl bg-zinc-900/80 hover:bg-zinc-850 border border-white/10 hover:border-amber-400/40 text-white transition-all duration-200 group active:scale-98 cursor-pointer shadow-md block"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3.5 min-w-0">
@@ -161,12 +165,16 @@ export const MenuScreen: React.FC<MenuScreenProps> = React.memo(({
                 </div>
               </div>
             </div>
-          </button>
+          </a>
 
           {/* 3. CHANGE THEME */}
-          <button
-            onClick={() => navigate('/menu-theme')}
-            className="w-full text-left p-4 rounded-2xl bg-zinc-900/80 hover:bg-zinc-850 border border-white/10 hover:border-amber-400/40 text-white transition-all duration-200 group active:scale-98 cursor-pointer shadow-md"
+          <a
+            href="/menu-theme"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/menu-theme');
+            }}
+            className="w-full text-left p-4 rounded-2xl bg-zinc-900/80 hover:bg-zinc-850 border border-white/10 hover:border-amber-400/40 text-white transition-all duration-200 group active:scale-98 cursor-pointer shadow-md block"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3.5 min-w-0">
@@ -189,9 +197,42 @@ export const MenuScreen: React.FC<MenuScreenProps> = React.memo(({
                 </div>
               </div>
             </div>
-          </button>
+          </a>
 
-          {/* 4. FULL SCREEN MODE */}
+          {/* 4. GOLDEN ERA RADIO STATIONS */}
+          <div className="p-4 rounded-2xl bg-zinc-900/80 border border-white/10 shadow-md flex flex-col gap-2.5">
+            <div className="flex items-center gap-2">
+              <Radio className="w-4 h-4 text-amber-300" />
+              <span className="text-xs sm:text-sm font-bold text-amber-100 font-serif">
+                Golden Era Radio Stations
+              </span>
+            </div>
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 sm:gap-2">
+              {[
+                { era: '1950s', label: '1950s Dawn', path: '/1950sera' },
+                { era: '1960s', label: '1960s Romance', path: '/1960sera' },
+                { era: '1970s', label: '1970s Groove', path: '/1970sera' },
+                { era: '1980s', label: '1980s Ghazals', path: '/1980sera' },
+                { era: '1990s', label: '1990s Nostalgia', path: '/1990sera' },
+                { era: '2000s', label: '2000s Millennial', path: '/2000sera' },
+              ].map((item) => (
+                <a
+                  key={item.era}
+                  href={item.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate(item.path);
+                  }}
+                  className="py-2 px-1 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-400/40 text-center text-xs font-serif text-stone-200 hover:text-amber-200 transition-all cursor-pointer active:scale-95"
+                >
+                  <span className="font-bold block text-amber-300/90 font-mono text-[11px] sm:text-xs">{item.era}</span>
+                  <span className="text-[10px] text-stone-400 block truncate">{item.label.split(' ')[1]}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* 5. FULL SCREEN MODE */}
           {onToggleFullScreen && (
             <button
               onClick={onToggleFullScreen}
@@ -230,10 +271,14 @@ export const MenuScreen: React.FC<MenuScreenProps> = React.memo(({
             </button>
           )}
 
-          {/* 5. SUPPORT US */}
-          <button
-            onClick={() => navigate('/menu-support')}
-            className="w-full text-left p-4 rounded-2xl bg-zinc-900/80 hover:bg-zinc-850 border border-white/10 hover:border-rose-400/40 text-white transition-all duration-200 group active:scale-98 cursor-pointer shadow-md"
+          {/* 6. SUPPORT US */}
+          <a
+            href="/menu-support"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/menu-support');
+            }}
+            className="w-full text-left p-4 rounded-2xl bg-zinc-900/80 hover:bg-zinc-850 border border-white/10 hover:border-rose-400/40 text-white transition-all duration-200 group active:scale-98 cursor-pointer shadow-md block"
           >
             <div className="flex items-center gap-3.5">
               <div className="w-11 h-11 rounded-xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-rose-300 shrink-0">
@@ -248,12 +293,16 @@ export const MenuScreen: React.FC<MenuScreenProps> = React.memo(({
                 </p>
               </div>
             </div>
-          </button>
+          </a>
 
-          {/* 6. ABOUT */}
-          <button
-            onClick={() => navigate('/menu-about')}
-            className="w-full text-left p-4 rounded-2xl bg-zinc-900/80 hover:bg-zinc-850 border border-white/10 hover:border-amber-400/40 text-white transition-all duration-200 group active:scale-98 cursor-pointer shadow-md"
+          {/* 7. ABOUT */}
+          <a
+            href="/menu-about"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate('/menu-about');
+            }}
+            className="w-full text-left p-4 rounded-2xl bg-zinc-900/80 hover:bg-zinc-850 border border-white/10 hover:border-amber-400/40 text-white transition-all duration-200 group active:scale-98 cursor-pointer shadow-md block"
           >
             <div className="flex items-center gap-3.5">
               <div className="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300 shrink-0">
@@ -268,9 +317,9 @@ export const MenuScreen: React.FC<MenuScreenProps> = React.memo(({
                 </p>
               </div>
             </div>
-          </button>
+          </a>
 
-          {/* 7. SPOTIFY PLAYLIST COMPANION */}
+          {/* 8. SPOTIFY PLAYLIST COMPANION */}
           <button
             onClick={handleOpenSpotify}
             className="w-full flex items-center gap-3.5 p-4 rounded-2xl bg-zinc-900/80 hover:bg-emerald-950/40 border border-white/10 hover:border-emerald-500/40 text-white/90 hover:text-emerald-300 transition-all text-xs font-medium cursor-pointer group shadow-md"
@@ -280,7 +329,7 @@ export const MenuScreen: React.FC<MenuScreenProps> = React.memo(({
             <ExternalLink className="w-4 h-4 ml-auto opacity-50 group-hover:opacity-100" />
           </button>
 
-          {/* 8. YOUTUBE MUSIC COMPANION */}
+          {/* 9. YOUTUBE MUSIC COMPANION */}
           <button
             onClick={handleOpenYouTube}
             className="w-full flex items-center gap-3.5 p-4 rounded-2xl bg-zinc-900/80 hover:bg-red-950/40 border border-white/10 hover:border-red-500/40 text-white/90 hover:text-red-300 transition-all text-xs font-medium cursor-pointer group shadow-md"
@@ -294,26 +343,38 @@ export const MenuScreen: React.FC<MenuScreenProps> = React.memo(({
         {/* Bottom Legal Footer Links */}
         <div className="pt-8 pb-4 mt-8 border-t border-white/10 flex flex-col items-center gap-2.5">
           <div className="flex items-center justify-center gap-4 text-xs font-sans text-white/60">
-            <button
-              onClick={() => navigate('/menu-legal')}
+            <a
+              href="/menu-legal"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/menu-legal');
+              }}
               className="hover:text-amber-300 transition-colors cursor-pointer"
             >
               Privacy Policy
-            </button>
+            </a>
             <span className="text-white/20">•</span>
-            <button
-              onClick={() => navigate('/menu-legal')}
+            <a
+              href="/menu-legal"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/menu-legal');
+              }}
               className="hover:text-amber-300 transition-colors cursor-pointer"
             >
               Terms of Use
-            </button>
+            </a>
             <span className="text-white/20">•</span>
-            <button
-              onClick={() => navigate('/menu-legal')}
+            <a
+              href="/menu-legal"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/menu-legal');
+              }}
               className="hover:text-amber-300 transition-colors cursor-pointer"
             >
               DMCA Notice
-            </button>
+            </a>
           </div>
 
           <p className="text-[11px] text-white/40 font-sans">

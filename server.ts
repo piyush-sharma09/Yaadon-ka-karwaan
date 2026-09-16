@@ -5,12 +5,17 @@ import path from 'path';
 import fs from 'fs';
 import { createServer as createViteServer } from 'vite';
 import { emailRouter } from './server/emailRouter';
-import { parseRoute, getRouteTitle, getRouteDescription } from './src/router';
+import { 
+  parseRoute, 
+  getRouteTitle, 
+  getRouteDescription, 
+  getCanonicalUrl, 
+  VALID_ERAS 
+} from './src/router';
 
 const app = express();
 const PORT = 3000;
 const isProduction = process.env.NODE_ENV === 'production' || (typeof __filename !== 'undefined' && __filename.includes('dist'));
-const CANONICAL_ORIGIN = 'https://yaadon-ka-karwaan.online';
 
 export const CANONICAL_ROUTES = new Set([
   '/',
@@ -34,36 +39,6 @@ export const CANONICAL_ROUTES = new Set([
   '/menu-about',
   '/menu-legal',
 ]);
-
-function resolveCanonicalUrl(reqUrl?: string): string {
-  if (!reqUrl) return `${CANONICAL_ORIGIN}/`;
-  try {
-    const parsed = new URL(reqUrl, CANONICAL_ORIGIN);
-    const pathname = parsed.pathname.toLowerCase().replace(/\/+$/, '') || '/';
-
-    if (pathname === '/' || pathname === '/index.html') return `${CANONICAL_ORIGIN}/`;
-    if (CANONICAL_ROUTES.has(pathname)) {
-      return `${CANONICAL_ORIGIN}${pathname}`;
-    }
-
-    // Support legacy query param migration
-    const era = parsed.searchParams.get('era');
-    const view = parsed.searchParams.get('view');
-    if (view && ['about', 'support', 'legal', 'favorites', 'theme'].includes(view)) {
-      return `${CANONICAL_ORIGIN}/menu-${view}`;
-    }
-    if (view === 'queue' && era && ['1950s', '1960s', '1970s', '1980s', '1990s', '2000s'].includes(era)) {
-      return `${CANONICAL_ORIGIN}/${era}`;
-    }
-    if (era && ['1950s', '1960s', '1970s', '1980s', '1990s', '2000s'].includes(era)) {
-      return `${CANONICAL_ORIGIN}/${era}era`;
-    }
-
-    return `${CANONICAL_ORIGIN}/`;
-  } catch {
-    return `${CANONICAL_ORIGIN}/`;
-  }
-}
 
 // Trust reverse proxy (Cloud Run, Nginx, Caddy, Load Balancers)
 app.set('trust proxy', 1);
@@ -408,20 +383,44 @@ async function startServer() {
     app.use('/public', express.static(distPath, staticOptions));
     app.use(express.static(distPath, { ...staticOptions, index: false }));
 
+    // 301 Permanent Redirect for legacy query parameter URLs to canonical pathnames
+    app.use((req: Request, res: Response, next: NextFunction) => {
+      if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+      const era = typeof req.query.era === 'string' ? req.query.era : undefined;
+      const view = typeof req.query.view === 'string' ? req.query.view : undefined;
+      const q = typeof req.query.q === 'string' ? req.query.q : undefined;
+
+      if (view && ['about', 'support', 'legal', 'favorites', 'theme'].includes(view)) {
+        return res.redirect(301, `/menu-${view}`);
+      }
+      if (view === 'queue' && era && (VALID_ERAS as readonly string[]).includes(era)) {
+        return res.redirect(301, `/${era}`);
+      }
+      if (era && (VALID_ERAS as readonly string[]).includes(era)) {
+        return res.redirect(301, `/${era}era`);
+      }
+      if (q !== undefined) {
+        // Strip obsolete query param and redirect to canonical pathname
+        const cleanPath = req.path.toLowerCase().replace(/\/+$/, '') || '/';
+        return res.redirect(301, cleanPath);
+      }
+      next();
+    });
+
     // Express 4 standard SPA fallback wildcard handler
     app.get('*', (req: Request, res: Response) => {
       res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, must-revalidate, stale-while-revalidate=86400');
       res.setHeader('Link', '<https://fonts.googleapis.com>; rel=preconnect, <https://fonts.gstatic.com>; rel=preconnect; crossorigin');
 
       const normalizedPath = req.path.toLowerCase().replace(/\/+$/, '') || '/';
-      const isKnown = CANONICAL_ROUTES.has(normalizedPath);
+      const parsedRoute = parseRoute(normalizedPath);
+      const isKnown = CANONICAL_ROUTES.has(normalizedPath) && parsedRoute.type !== '404';
       const indexPath = path.join(distPath, 'index.html');
       if (fs.existsSync(indexPath)) {
         let html = fs.readFileSync(indexPath, 'utf-8');
         if (isKnown) {
           res.setHeader('X-Robots-Tag', 'index, follow');
-          const canonicalUrl = resolveCanonicalUrl(req.originalUrl);
-          const parsedRoute = parseRoute(normalizedPath);
+          const canonicalUrl = getCanonicalUrl(parsedRoute);
           const routeTitle = getRouteTitle(parsedRoute);
           const routeDesc = getRouteDescription(parsedRoute);
 

@@ -230,9 +230,14 @@ export const QueueScreen: React.FC<QueueScreenProps> = React.memo(({ activeTab, 
         {AVAILABLE_ERAS.map((era) => {
           const isSelected = activeTab === era.id;
           return (
-            <button
+            <a
               key={era.id}
-              onClick={() => handleTabSelect(era.id)}
+              href={`/${era.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                handleTabSelect(era.id);
+              }}
+              aria-label={`Explore ${era.label} Songs Queue`}
               className={`flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-serif font-medium whitespace-nowrap transition-all duration-200 cursor-pointer active:scale-95 ${
                 isSelected
                   ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-zinc-950 font-bold shadow-[0_0_15px_rgba(245,158,11,0.35)] border border-amber-300'
@@ -243,13 +248,18 @@ export const QueueScreen: React.FC<QueueScreenProps> = React.memo(({ activeTab, 
               <span className={`text-[10px] hidden sm:inline ${isSelected ? 'text-zinc-950/80' : 'text-stone-400'}`}>
                 ({ERA_CATALOGS[era.id]?.length || 0})
               </span>
-            </button>
+            </a>
           );
         })}
 
         {/* Favorites Tab */}
-        <button
-          onClick={() => handleTabSelect('favorites')}
+        <a
+          href="/menu-favorites"
+          onClick={(e) => {
+            e.preventDefault();
+            handleTabSelect('favorites');
+          }}
+          aria-label="View Favorite Songs"
           className={`flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-serif font-medium whitespace-nowrap transition-all duration-200 cursor-pointer active:scale-95 ${
             activeTab === 'favorites'
               ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-zinc-950 font-bold shadow-[0_0_15px_rgba(245,158,11,0.35)] border border-amber-300'
@@ -261,7 +271,7 @@ export const QueueScreen: React.FC<QueueScreenProps> = React.memo(({ activeTab, 
           <span className={`text-[10px] ${activeTab === 'favorites' ? 'text-zinc-950/80' : 'text-stone-400'}`}>
             ({favoriteTracks.length})
           </span>
-        </button>
+        </a>
       </div>
 
       {/* 3. SEARCH & FILTER BAR */}
@@ -311,7 +321,7 @@ export const QueueScreen: React.FC<QueueScreenProps> = React.memo(({ activeTab, 
             className="inline-flex items-center gap-1 text-amber-300 hover:text-amber-200 font-serif font-medium text-xs whitespace-nowrap underline underline-offset-2 shrink-0 transition-colors"
           >
             <Radio className="w-3.5 h-3.5" />
-            <span>Tune to {activeTab} Radio Station</span>
+            <span>Tune to {activeTab} Retro Radio Station</span>
           </a>
         </div>
       )}

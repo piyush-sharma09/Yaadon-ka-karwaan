@@ -399,14 +399,16 @@ export const Player: React.FC<PlayerProps> = React.memo(({
         {ERAS_LIST.map((era) => {
           const isSelected = !isPlayingFavorites && selectedEra === era;
           return (
-            <button
+            <a
               key={era}
-              onClick={() => {
+              href={`/${era}era`}
+              onClick={(e) => {
+                e.preventDefault();
                 musicBrain.selectEra(era);
                 navigate(`/${era}era`);
               }}
-              aria-label={`Play ${era} Golden Era`}
-              title={`Play 1st Song of ${era} Era`}
+              aria-label={`Tune to ${era} Golden Era Radio Station`}
+              title={`Tune to ${era} Golden Era Radio Station`}
               className={`flex-1 min-w-[50px] sm:min-w-[62px] py-1.5 px-1 sm:px-2 rounded-xl text-center transition-all duration-200 cursor-pointer flex items-center justify-center relative overflow-hidden backdrop-blur-md active:scale-95 ${
                 isSelected
                   ? 'bg-gradient-to-b from-amber-400/25 via-amber-500/15 to-amber-600/10 border border-amber-300/60 text-amber-100 shadow-[0_0_15px_rgba(245,158,11,0.25),inset_0_1px_0_rgba(255,255,255,0.25)]'
@@ -425,7 +427,7 @@ export const Player: React.FC<PlayerProps> = React.memo(({
                   {era}
                 </span>
               </div>
-            </button>
+            </a>
           );
         })}
 
@@ -433,8 +435,12 @@ export const Player: React.FC<PlayerProps> = React.memo(({
         {(() => {
           const isFavsSelected = !!isPlayingFavorites;
           return (
-            <button
-              onClick={handlePlayFavoritesTile}
+            <a
+              href="/menu-favorites"
+              onClick={(e) => {
+                e.preventDefault();
+                handlePlayFavoritesTile();
+              }}
               aria-label={favoriteTracks.length > 0 ? `Favs: Play ${favoriteTracks.length} Favorites` : 'Favs: Play Favorites Collection'}
               title={favoriteTracks.length > 0 ? `Play all ${favoriteTracks.length} Favorite Songs in Queue` : 'Open Favorites Queue'}
               className={`flex-1 min-w-[54px] sm:min-w-[68px] py-1.5 px-1.5 sm:px-2.5 rounded-xl text-center transition-all duration-200 cursor-pointer flex items-center justify-center active:scale-95 relative overflow-hidden backdrop-blur-md ${
@@ -465,7 +471,7 @@ export const Player: React.FC<PlayerProps> = React.memo(({
                   {favoriteTracks.length}
                 </span>
               </div>
-            </button>
+            </a>
           );
         })()}
       </div>
@@ -628,20 +634,22 @@ export const Player: React.FC<PlayerProps> = React.memo(({
             </button>
 
             {/* 5. QUEUE (Open Queue / Tracklist) */}
-            <button
-              onClick={() => {
+            <a
+              href={`/${selectedEra}`}
+              onClick={(e) => {
+                e.preventDefault();
                 if (onOpenQueue) onOpenQueue();
                 else navigate(`/${selectedEra}`);
               }}
-              aria-label="Queue"
-              title="Queue (View Tracklist - Ctrl+Q)"
+              aria-label={`View ${selectedEra} Tracklist & Queue`}
+              title={`View ${selectedEra} Tracklist & Queue (Ctrl+Q)`}
               className="flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white/90 hover:text-white active:scale-95 transition-all cursor-pointer text-xs font-serif"
             >
               <ListMusic className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-300" />
               <span className="hidden sm:inline font-sans font-medium">
                 Queue
               </span>
-            </button>
+            </a>
 
             {/* 6. FULL SCREEN IMMERSION MODE */}
             {onToggleFullScreen && (

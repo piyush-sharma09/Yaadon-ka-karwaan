@@ -43,7 +43,6 @@ export const ERA_SEO_CONFIG: Record<Era, EraSeoData> = {
       canonical: 'https://yaadon-ka-karwaan.online/1950sera',
       breadcrumb: [
         { name: 'Home', item: 'https://yaadon-ka-karwaan.online/' },
-        { name: 'Golden Eras', item: 'https://yaadon-ka-karwaan.online/1950sera' },
         { name: '1950s Radio Station', item: 'https://yaadon-ka-karwaan.online/1950sera' },
       ],
     },
@@ -55,8 +54,8 @@ export const ERA_SEO_CONFIG: Record<Era, EraSeoData> = {
       canonical: 'https://yaadon-ka-karwaan.online/1950s',
       breadcrumb: [
         { name: 'Home', item: 'https://yaadon-ka-karwaan.online/' },
-        { name: 'Song Queues', item: 'https://yaadon-ka-karwaan.online/1950s' },
-        { name: '1950s Tracklist', item: 'https://yaadon-ka-karwaan.online/1950s' },
+        { name: '1950s Radio Station', item: 'https://yaadon-ka-karwaan.online/1950sera' },
+        { name: '1950s Tracklist & Queue', item: 'https://yaadon-ka-karwaan.online/1950s' },
       ],
     },
   },
@@ -76,7 +75,6 @@ export const ERA_SEO_CONFIG: Record<Era, EraSeoData> = {
       canonical: 'https://yaadon-ka-karwaan.online/1960sera',
       breadcrumb: [
         { name: 'Home', item: 'https://yaadon-ka-karwaan.online/' },
-        { name: 'Golden Eras', item: 'https://yaadon-ka-karwaan.online/1960sera' },
         { name: '1960s Radio Station', item: 'https://yaadon-ka-karwaan.online/1960sera' },
       ],
     },
@@ -88,8 +86,8 @@ export const ERA_SEO_CONFIG: Record<Era, EraSeoData> = {
       canonical: 'https://yaadon-ka-karwaan.online/1960s',
       breadcrumb: [
         { name: 'Home', item: 'https://yaadon-ka-karwaan.online/' },
-        { name: 'Song Queues', item: 'https://yaadon-ka-karwaan.online/1960s' },
-        { name: '1960s Tracklist', item: 'https://yaadon-ka-karwaan.online/1960s' },
+        { name: '1960s Radio Station', item: 'https://yaadon-ka-karwaan.online/1960sera' },
+        { name: '1960s Tracklist & Queue', item: 'https://yaadon-ka-karwaan.online/1960s' },
       ],
     },
   },
@@ -109,7 +107,6 @@ export const ERA_SEO_CONFIG: Record<Era, EraSeoData> = {
       canonical: 'https://yaadon-ka-karwaan.online/1970sera',
       breadcrumb: [
         { name: 'Home', item: 'https://yaadon-ka-karwaan.online/' },
-        { name: 'Golden Eras', item: 'https://yaadon-ka-karwaan.online/1970sera' },
         { name: '1970s Radio Station', item: 'https://yaadon-ka-karwaan.online/1970sera' },
       ],
     },
@@ -121,8 +118,8 @@ export const ERA_SEO_CONFIG: Record<Era, EraSeoData> = {
       canonical: 'https://yaadon-ka-karwaan.online/1970s',
       breadcrumb: [
         { name: 'Home', item: 'https://yaadon-ka-karwaan.online/' },
-        { name: 'Song Queues', item: 'https://yaadon-ka-karwaan.online/1970s' },
-        { name: '1970s Tracklist', item: 'https://yaadon-ka-karwaan.online/1970s' },
+        { name: '1970s Radio Station', item: 'https://yaadon-ka-karwaan.online/1970sera' },
+        { name: '1970s Tracklist & Queue', item: 'https://yaadon-ka-karwaan.online/1970s' },
       ],
     },
   },
@@ -142,7 +139,6 @@ export const ERA_SEO_CONFIG: Record<Era, EraSeoData> = {
       canonical: 'https://yaadon-ka-karwaan.online/1980sera',
       breadcrumb: [
         { name: 'Home', item: 'https://yaadon-ka-karwaan.online/' },
-        { name: 'Golden Eras', item: 'https://yaadon-ka-karwaan.online/1980sera' },
         { name: '1980s Radio Station', item: 'https://yaadon-ka-karwaan.online/1980sera' },
       ],
     },
@@ -154,8 +150,8 @@ export const ERA_SEO_CONFIG: Record<Era, EraSeoData> = {
       canonical: 'https://yaadon-ka-karwaan.online/1980s',
       breadcrumb: [
         { name: 'Home', item: 'https://yaadon-ka-karwaan.online/' },
-        { name: 'Song Queues', item: 'https://yaadon-ka-karwaan.online/1980s' },
-        { name: '1980s Tracklist', item: 'https://yaadon-ka-karwaan.online/1980s' },
+        { name: '1980s Radio Station', item: 'https://yaadon-ka-karwaan.online/1980sera' },
+        { name: '1980s Tracklist & Queue', item: 'https://yaadon-ka-karwaan.online/1980s' },
       ],
     },
   },
@@ -175,7 +171,6 @@ export const ERA_SEO_CONFIG: Record<Era, EraSeoData> = {
       canonical: 'https://yaadon-ka-karwaan.online/1990sera',
       breadcrumb: [
         { name: 'Home', item: 'https://yaadon-ka-karwaan.online/' },
-        { name: 'Golden Eras', item: 'https://yaadon-ka-karwaan.online/1990sera' },
         { name: '1990s Radio Station', item: 'https://yaadon-ka-karwaan.online/1990sera' },
       ],
     },
@@ -187,8 +182,8 @@ export const ERA_SEO_CONFIG: Record<Era, EraSeoData> = {
       canonical: 'https://yaadon-ka-karwaan.online/1990s',
       breadcrumb: [
         { name: 'Home', item: 'https://yaadon-ka-karwaan.online/' },
-        { name: 'Song Queues', item: 'https://yaadon-ka-karwaan.online/1990s' },
-        { name: '1990s Tracklist', item: 'https://yaadon-ka-karwaan.online/1990s' },
+        { name: '1990s Radio Station', item: 'https://yaadon-ka-karwaan.online/1990sera' },
+        { name: '1990s Tracklist & Queue', item: 'https://yaadon-ka-karwaan.online/1990s' },
       ],
     },
   },
@@ -208,7 +203,6 @@ export const ERA_SEO_CONFIG: Record<Era, EraSeoData> = {
       canonical: 'https://yaadon-ka-karwaan.online/2000sera',
       breadcrumb: [
         { name: 'Home', item: 'https://yaadon-ka-karwaan.online/' },
-        { name: 'Golden Eras', item: 'https://yaadon-ka-karwaan.online/2000sera' },
         { name: '2000s Radio Station', item: 'https://yaadon-ka-karwaan.online/2000sera' },
       ],
     },
@@ -220,8 +214,8 @@ export const ERA_SEO_CONFIG: Record<Era, EraSeoData> = {
       canonical: 'https://yaadon-ka-karwaan.online/2000s',
       breadcrumb: [
         { name: 'Home', item: 'https://yaadon-ka-karwaan.online/' },
-        { name: 'Song Queues', item: 'https://yaadon-ka-karwaan.online/2000s' },
-        { name: '2000s Tracklist', item: 'https://yaadon-ka-karwaan.online/2000s' },
+        { name: '2000s Radio Station', item: 'https://yaadon-ka-karwaan.online/2000sera' },
+        { name: '2000s Tracklist & Queue', item: 'https://yaadon-ka-karwaan.online/2000s' },
       ],
     },
   },

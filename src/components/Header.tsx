@@ -231,12 +231,14 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                 </button>
 
                 {/* 2. FAVORITES TRACKLIST */}
-                <button
-                  onClick={() => {
+                <a
+                  href="/menu-favorites"
+                  onClick={(e) => {
+                    e.preventDefault();
                     setIsMenuOpen(false);
                     navigate('/menu-favorites');
                   }}
-                  className="w-full text-left p-3.5 rounded-2xl bg-zinc-900/70 hover:bg-zinc-850 border border-white/10 hover:border-amber-400/40 text-white transition-all duration-200 group active:scale-98 cursor-pointer shadow-md"
+                  className="w-full text-left p-3.5 rounded-2xl bg-zinc-900/70 hover:bg-zinc-850 border border-white/10 hover:border-amber-400/40 text-white transition-all duration-200 group active:scale-98 cursor-pointer shadow-md block"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3 min-w-0">
@@ -258,15 +260,17 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                       </div>
                     </div>
                   </div>
-                </button>
+                </a>
 
                 {/* 3. CHANGE THEME (5 RETRO MOODS) */}
-                <button
-                  onClick={() => {
+                <a
+                  href="/menu-theme"
+                  onClick={(e) => {
+                    e.preventDefault();
                     setIsMenuOpen(false);
                     navigate('/menu-theme');
                   }}
-                  className="w-full text-left p-3.5 rounded-2xl bg-zinc-900/70 hover:bg-zinc-850 border border-white/10 hover:border-amber-400/40 text-white transition-all duration-200 group active:scale-98 cursor-pointer shadow-md"
+                  className="w-full text-left p-3.5 rounded-2xl bg-zinc-900/70 hover:bg-zinc-850 border border-white/10 hover:border-amber-400/40 text-white transition-all duration-200 group active:scale-98 cursor-pointer shadow-md block"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3 min-w-0">
@@ -284,12 +288,12 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                           </span>
                         </div>
                         <p className="text-[11px] text-white/60 font-sans mt-0.5">
-                          Select nostalgic visual atmosphere & background
+                          Select nostalgic visual atmosphere &amp; background
                         </p>
                       </div>
                     </div>
                   </div>
-                </button>
+                </a>
 
                 {/* 3.5 FULL SCREEN IMMERSIVE MODE */}
                 {onToggleFullScreen && (
@@ -334,12 +338,14 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                 )}
 
                 {/* 3. SUPPORT US */}
-                <button
-                  onClick={() => {
+                <a
+                  href="/menu-support"
+                  onClick={(e) => {
+                    e.preventDefault();
                     setIsMenuOpen(false);
                     navigate('/menu-support');
                   }}
-                  className="w-full text-left p-3.5 rounded-2xl bg-zinc-900/70 hover:bg-zinc-850 border border-white/10 hover:border-rose-400/40 text-white transition-all duration-200 group active:scale-98 cursor-pointer shadow-md"
+                  className="w-full text-left p-3.5 rounded-2xl bg-zinc-900/70 hover:bg-zinc-850 border border-white/10 hover:border-rose-400/40 text-white transition-all duration-200 group active:scale-98 cursor-pointer shadow-md block"
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-rose-300 shrink-0">
@@ -354,15 +360,17 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                       </p>
                     </div>
                   </div>
-                </button>
+                </a>
 
                 {/* 4. ABOUT */}
-                <button
-                  onClick={() => {
+                <a
+                  href="/menu-about"
+                  onClick={(e) => {
+                    e.preventDefault();
                     setIsMenuOpen(false);
                     navigate('/menu-about');
                   }}
-                  className="w-full text-left p-3.5 rounded-2xl bg-zinc-900/70 hover:bg-zinc-850 border border-white/10 hover:border-amber-400/40 text-white transition-all duration-200 group active:scale-98 cursor-pointer shadow-md"
+                  className="w-full text-left p-3.5 rounded-2xl bg-zinc-900/70 hover:bg-zinc-850 border border-white/10 hover:border-amber-400/40 text-white transition-all duration-200 group active:scale-98 cursor-pointer shadow-md block"
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300 shrink-0">
@@ -373,11 +381,11 @@ export const Header: React.FC<HeaderProps> = React.memo(({
                         About
                       </span>
                       <p className="text-[11px] text-white/60 font-sans mt-0.5">
-                        Discover the golden era timeline (1950s — 1990s)
+                        Discover the golden era timeline (1950s — 2000s)
                       </p>
                     </div>
                   </div>
-                </button>
+                </a>
 
                 {/* 5. SPOTIFY PLAYLIST COMPANION */}
                 <button
@@ -404,35 +412,41 @@ export const Header: React.FC<HeaderProps> = React.memo(({
             {/* Bottom 1-1-1 Small Legal Footer Links */}
             <div className="pt-3 pb-1 mt-auto border-t border-white/10 flex flex-col items-center gap-2">
               <div className="flex items-center justify-center gap-3 text-[11px] font-sans text-white/50">
-                <button
-                  onClick={() => {
+                <a
+                  href="/menu-legal"
+                  onClick={(e) => {
+                    e.preventDefault();
                     setIsMenuOpen(false);
                     navigate('/menu-legal');
                   }}
                   className="hover:text-amber-300 transition-colors cursor-pointer"
                 >
                   Privacy Policy
-                </button>
+                </a>
                 <span className="text-white/20">•</span>
-                <button
-                  onClick={() => {
+                <a
+                  href="/menu-legal"
+                  onClick={(e) => {
+                    e.preventDefault();
                     setIsMenuOpen(false);
                     navigate('/menu-legal');
                   }}
                   className="hover:text-amber-300 transition-colors cursor-pointer"
                 >
                   Terms of use
-                </button>
+                </a>
                 <span className="text-white/20">•</span>
-                <button
-                  onClick={() => {
+                <a
+                  href="/menu-legal"
+                  onClick={(e) => {
+                    e.preventDefault();
                     setIsMenuOpen(false);
                     navigate('/menu-legal');
                   }}
                   className="hover:text-amber-300 transition-colors cursor-pointer"
                 >
-                  DMCA
-                </button>
+                  DMCA Notice
+                </a>
               </div>
 
               <p className="text-[10px] text-white/30 font-sans">

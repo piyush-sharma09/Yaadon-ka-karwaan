@@ -11,7 +11,8 @@
     "clean": "rm -rf dist server.cjs",
     "lint": "tsc --noEmit",
     "optimize:hero": "node scripts/optimize-hero-images.mjs",
-    "verify:preview": "node scripts/verify-preview.mjs"
+    "verify:preview": "node scripts/verify-preview.mjs",
+    "verify-preview": "node scripts/verify-preview.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { 
   ArrowLeft,
+  ArrowRight,
   Heart, 
   Sparkles, 
   Mail, 
@@ -23,7 +24,7 @@ import {
   getGmailComposeUrl
 } from '../config/emailConfig';
 import { triggerShare } from '../utils/shareUtils';
-import { goBack } from '../router';
+import { goBack, navigate } from '../router';
 
 interface AboutScreenProps {
   onBack?: () => void;
@@ -277,9 +278,22 @@ export const AboutScreen: React.FC<AboutScreenProps> = React.memo(({ onBack, onO
                     {era.description}
                   </p>
                 </div>
-                <p className="text-[11px] text-amber-300/70 italic border-t border-white/5 pt-2">
-                  {era.icons}
-                </p>
+                <div className="flex items-center justify-between border-t border-white/5 pt-2 gap-2">
+                  <p className="text-[11px] text-amber-300/70 italic truncate">
+                    {era.icons}
+                  </p>
+                  <a
+                    href={`/${era.decade}era`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigate(`/${era.decade}era`);
+                    }}
+                    className="inline-flex items-center gap-1 text-[11px] text-amber-300 hover:text-amber-200 font-serif underline underline-offset-2 shrink-0 transition-colors cursor-pointer"
+                  >
+                    <span>Tune to {era.decade}</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </a>
+                </div>
               </div>
             ))}
           </div>

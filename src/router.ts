@@ -142,9 +142,20 @@ export function getRouteDescription(route: RouteType): string {
   }
 }
 
+function setMetaTag(attrName: 'name' | 'property', attrValue: string, content: string): void {
+  let el = document.querySelector(`meta[${attrName}="${attrValue}"]`) as HTMLMetaElement | null;
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attrName, attrValue);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
 /**
  * Dynamically updates document.title, <link rel="canonical">, meta description,
- * OpenGraph, and Twitter tags on route changes.
+ * OpenGraph, Twitter tags, and route-specific structured data on route changes.
+ * Single authoritative source of truth for runtime SEO.
  */
 export function updateRouteSeo(route: RouteType): void {
   if (typeof document === 'undefined') return;
@@ -153,55 +164,46 @@ export function updateRouteSeo(route: RouteType): void {
   const description = getRouteDescription(route);
   const canonicalUrl = getCanonicalUrl(route);
 
-  // Document title
+  // 1. Document title
   document.title = title;
 
-  // Canonical link tag
+  // 2. Canonical link tag (ensure single canonical element)
   let canonicalEl = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
   if (!canonicalEl) {
     canonicalEl = document.createElement('link');
     canonicalEl.rel = 'canonical';
     document.head.appendChild(canonicalEl);
   }
+  canonicalEl.id = 'canonical-url';
   canonicalEl.href = canonicalUrl;
 
-  // Meta description
-  const metaDesc = document.querySelector('meta[name="description"]');
-  if (metaDesc) metaDesc.setAttribute('content', description);
+  // Clean up any duplicate canonical links in DOM
+  const allCanonicals = document.querySelectorAll('link[rel="canonical"]');
+  if (allCanonicals.length > 1) {
+    for (let i = 1; i < allCanonicals.length; i++) {
+      allCanonicals[i].remove();
+    }
+  }
 
-  // OpenGraph Tags
-  const ogTitle = document.querySelector('meta[property="og:title"]');
-  if (ogTitle) ogTitle.setAttribute('content', title);
+  // 3. Meta description
+  setMetaTag('name', 'description', description);
 
-  const ogDesc = document.querySelector('meta[property="og:description"]');
-  if (ogDesc) ogDesc.setAttribute('content', description);
+  // 4. OpenGraph Tags
+  setMetaTag('property', 'og:site_name', 'Yaadon Ka Karwaan | यादों का कारवाँ (YKK Music)');
+  setMetaTag('property', 'og:title', title);
+  setMetaTag('property', 'og:description', description);
+  setMetaTag('property', 'og:url', canonicalUrl);
+  setMetaTag('property', 'og:type', 'website');
+  setMetaTag('property', 'og:image', 'https://yaadon-ka-karwaan.online/og/yaadon-ka-karwaan-og.png');
 
-  const ogUrl = document.querySelector('meta[property="og:url"]');
-  if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
+  // 5. Twitter Card Tags
+  setMetaTag('name', 'twitter:card', 'summary_large_image');
+  setMetaTag('name', 'twitter:title', title);
+  setMetaTag('name', 'twitter:description', description);
+  setMetaTag('name', 'twitter:url', canonicalUrl);
+  setMetaTag('name', 'twitter:image', 'https://yaadon-ka-karwaan.online/og/yaadon-ka-karwaan-og.png');
 
-  const ogType = document.querySelector('meta[property="og:type"]');
-  if (ogType) ogType.setAttribute('content', 'website');
-
-  const ogImage = document.querySelector('meta[property="og:image"]');
-  if (ogImage) ogImage.setAttribute('content', 'https://yaadon-ka-karwaan.online/og/yaadon-ka-karwaan-og.png');
-
-  // Twitter Card Tags
-  const twitterCard = document.querySelector('meta[name="twitter:card"]');
-  if (twitterCard) twitterCard.setAttribute('content', 'summary_large_image');
-
-  const twitterTitle = document.querySelector('meta[name="twitter:title"]');
-  if (twitterTitle) twitterTitle.setAttribute('content', title);
-
-  const twitterDesc = document.querySelector('meta[name="twitter:description"]');
-  if (twitterDesc) twitterDesc.setAttribute('content', description);
-
-  const twitterUrl = document.querySelector('meta[name="twitter:url"]');
-  if (twitterUrl) twitterUrl.setAttribute('content', canonicalUrl);
-
-  const twitterImage = document.querySelector('meta[name="twitter:image"]');
-  if (twitterImage) twitterImage.setAttribute('content', 'https://yaadon-ka-karwaan.online/og/yaadon-ka-karwaan-og.png');
-
-  // Route-Specific Structured Data (Breadcrumbs & Entity Schema)
+  // 6. Route-Specific Structured Data (Breadcrumbs & Entity Schema)
   if (route.type === 'era-landing') {
     const eraData = ERA_SEO_CONFIG[route.era];
     if (eraData) {
@@ -258,6 +260,39 @@ export function updateRouteSeo(route: RouteType): void {
         ],
       });
     }
+  } else if (route.type.startsWith('menu')) {
+    const menuNames: Record<string, string> = {
+      'menu': 'Menu & Destinations',
+      'menu-favorites': 'Favorite Songs',
+      'menu-theme': 'Themes & Ambiance',
+      'menu-support': 'Support Yaadon Ka Karwaan',
+      'menu-about': 'About Yaadon Ka Karwaan',
+      'menu-legal': 'Legal & Privacy Policy',
+    };
+    const pageName = menuNames[route.type] || 'Menu';
+    injectJsonLd('route-breadcrumb-schema', {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${canonicalUrl}#breadcrumb`,
+          'itemListElement': [
+            {
+              '@type': 'ListItem',
+              'position': 1,
+              'name': 'Home',
+              'item': 'https://yaadon-ka-karwaan.online/',
+            },
+            {
+              '@type': 'ListItem',
+              'position': 2,
+              'name': pageName,
+              'item': canonicalUrl,
+            },
+          ],
+        },
+      ],
+    });
   } else {
     const existing = document.getElementById('route-breadcrumb-schema');
     if (existing) existing.remove();
